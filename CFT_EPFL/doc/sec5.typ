@@ -322,7 +322,15 @@ $
 
 The coefficients $beta$ depend on the conformal weights and the
 central charge only, its exact number can be determined by the
-conformal Ward identities.
+following procedure, we take the ansatz of:
+$
+    phi_1(z,overline(z))phi_2(0,0) ket(0) = sum_p sum_(ell,overline(ell)) f_(p,ell,overline(ell))(z,overline(z)) ket(h_p overline(h)_p),
+$
+We then use the commutation relation with $L_0$ to get a differential
+equation for $f_(p,ell,overline(ell))(z,overline(z))$. The solution of
+this will give us the spactime dependence of the OPE. We then use the
+commutation relation with $L_n$ to determine the coefficient $beta$.
+
 
 One can therefore write the OPE as a sum over primary families:
 $
@@ -389,7 +397,7 @@ as $z_1 -> infinity$.
     The explicit relation between the four-point function at any point
     and $G$ is given as follows:
     $
-        ⟨product_(i=1)^4 phi_i(z_i, overline(z)_i)⟩
+        ⟨product_(i=1)^4 phi_i (z_i, overline(z)_i)⟩
         = P_h(z_i) P_(overline(h))(overline(z)_i)
         G_(34)^(21)(x, overline(x)),
     $
@@ -479,12 +487,17 @@ $
     x^(h_p - h_3 - h_4)
     sum_I beta_34^(p, I) x^(|I|)
     frac(
-        ⟨h_1|phi_2(1)L_(-I) |h_p⟩,
+        ⟨h_1|phi_2(1)L_(-I)|h_p⟩,
         ⟨h_1|phi_2(1)|h_p⟩
     ).
 $
-The denominator is just the three-point function of the primary fields
-by definition.
+The RHS is defined as the chiral part of the 3 point function at
+$(infinity,1,0)$. We know that the 3 point function can be factorize
+into holomorphic and anti-holomorphic part. Here we just take out the
+holomorphic part by hand and do a normalization that normalize the
+primary contribution to be 1.
+
+
 #remark([Here the overlap means we take only the holomorphic part of
     the full overlap])
 It is generally hard to compute the conformal blocks in a close form.
@@ -762,7 +775,7 @@ $
         cal(L)_(-2)
         - frac(3, 2(2h+1))cal(L)_(-1)^2
     )
-    ⟨phi(z)phi_1(z_1)dots phi_N(z_N)⟩
+    ⟨phi(z)phi_1(z_1)dots phi_N (z_N)⟩
     =0.
 $
 
@@ -805,7 +818,10 @@ $
 $
 This discussion can be generalized to other chiral primaries. The
 result is that we can derive the full fusion rules for the minimal
-models primaries.
+models primaries. Here we only list the fusion rules for the chiral
+primaries, to combine them together one need more to discuss. However,
+due to the fact that the BPZ differential equation only care about
+chiral, the fusion rules should be followed.
 
 === Example: the two-dimensional Ising CFT
 
@@ -906,11 +922,17 @@ $
     + C_(-+)g_-(eta)g_+(overline(eta))
     + C_(--)g_-(eta)g_-(overline(eta)).
 $
+where the g function is given by:
+$
+    g_plus.minus (z) = sqrt(1 plus.minus sqrt(eta))/((1 - eta)^(1 \/8))
+$
 The full correlator must also obey:
 
 - Single-valuedness under monodromy around $eta=0$ and $eta=1$.
 - Crossing symmetry.
 - Consistency with the OPE.
+
+*Single Valueness Constraint*
 
 In this example, single-valuedness fixes the combination, up to an
 overall real constant $A$:
@@ -922,6 +944,29 @@ $
         2|1+eta|^(1/4)
     ).
 $
+This is done by the following analysis, the solution function
+$g_±(eta)$ has branch cuts along $(-infinity,0)$ and $(1,infinity)$.
+The $(- infinity, 0)$ branch cut is given by $sqrt(eta)$ and the
+$(1, infinity)$ branch cut is given by $(1-eta)^(-1/8)$. We define a
+monodromy transformation to characterize the monodromy around the
+branch cut:
+
+$
+    M_0 : g_plus.minus (eta) -> g_±(eta e^(2 pi i)) = g_∓(eta) ,quad g_plus.minus (overline(eta)) -> g_±(overline(eta) e^(-2 pi i)) = g_∓(overline(eta))
+$
+$
+    M_1: quad
+    g_(+) (eta) & -> e^(-i pi/4) g_(+) (eta),
+    g_(-) (eta) -> -e^(-i pi/4) g_(-) (eta), \
+    g_(+) (overline(eta)) & -> e^(i pi/4) g_(+) (overline(eta)),
+    g_(-) (overline(eta)) -> -e^(i pi/4) g_(-) (overline(eta)).
+$
+The singlevalueness requires the correlator to be invariant under the
+monodromy transformations:
+$
+    M_0 G(eta,overline(eta)) = G(eta,overline(eta)), quad M_1 G(eta,overline(eta)) = G(eta,overline(eta)).
+$
+This leads to the above result.
 
 #remark([
     This constant can not be fixed by all above constraints. Cause
@@ -949,6 +994,56 @@ $
     this as we have a freedom to rescale the primary fields. The
     conformal blocks are fixed functions, they are independent of the
     normalization of the primary fields.])
+
+*Crossing Symmetry Constraint*
+
+Another way to fix the OPE coefficients long as we know the operator
+contents and the fusion channels is the crossing equation. If we
+already know the fusion rules, which we do know from the null state
+equation of 3 point function for chiral fields, the full fields are
+modular invariant combination, which can as well be derived. Then we
+can use the crossing equation to fix the OPE coefficients.
+
+The crossing symmetry follows from the fact the the Euclidean 4 point
+function is independent of the order of the field insertion.
+$
+    chevron.l phi(z_1, overline(z)_1) phi(z_2, overline(z)_2) phi(z_3, overline(z)_3) phi(z_4, overline(z)_4) chevron.r = chevron.l phi(z_3, overline(z)_3) phi(z_2, overline(z)_2) phi(z_1, overline(z)_1) phi(z_4, overline(z)_4) chevron.r
+$
+
+If we exchange the order of the first two fields, we have:
+$
+    G(eta, overline(eta))/(|z_12|^(4h)|z_34|^(4h)) = G(eta', overline(eta)')/(|z_12|^(4h)|z_34|^(4h))
+$
+we know that:
+$
+    eta = (z_12 z_34)/(z_13 z_24), quad eta' = (z_21 z_34)/(z_23 z_14) = eta/(eta-1)
+$
+therefore this constraint the correlator as:
+$
+    G(eta, overline(eta)) = G(eta/(eta-1), overline(eta)/(overline(eta)-1))
+$
+Similarly, if we exchange the order of the first and third fields, we
+have:
+
+$
+    frac(
+        G(eta, overline(eta)),
+        abs(z_(12))^(4 h) abs(z_(34))^(4 h)
+    )
+    =
+    frac(
+        G(1 - eta, 1 - overline(eta)),
+        abs(z_(23))^(4 h) abs(z_(14))^(4 h)
+    ).
+$
+These constraints highly constrain the form of the correlator. If we
+simply assume the correlator to be a combination of conformal blocks
+and fix the normalization:
+$
+    "Correlator" = sum_p lambda_(sigma sigma p)^2 cal(F)_p (eta) overline(cal(F))_p (overline(eta))
+$
+where possible $p$ are given by the fusion rules. We can therefore
+bootstrap the OPE coefficients using the crossing symmetry.
 
 
 

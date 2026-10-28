@@ -22,5 +22,8 @@
 #include "doc/sec5.typ"
 
 #pagebreak()
+#include "doc/sec6.typ"
+
+#pagebreak()
 #bibliography("references.bib")
 

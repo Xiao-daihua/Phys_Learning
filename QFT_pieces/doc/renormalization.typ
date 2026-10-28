@@ -241,7 +241,7 @@ are conter examples, especially for more complicated theories like
 Yang-Mills theory, this will be discussed in more advanced sections.
 
 
-==== What kind of Divergence is Controllable?
+=== What kind of Divergence is Controllable?
 
 The second question is what kind of divergence is controllable, which
 means that we can cancel out the divergence by renormalization. The

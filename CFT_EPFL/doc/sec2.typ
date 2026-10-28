@@ -588,7 +588,7 @@ For four identical scalar primaries of dimension $Delta$,
 
 $
     chevron.l cal(O)(x_1) cal(O)(x_2) cal(O)(x_3) cal(O)(x_4) chevron.r
-    = 1/[(x_12^2)^Delta (x_34^2)^Delta] \, cal(G)(u,v),
+    = 1/[(x_12^2)^Delta (x_34^2)^Delta]  cal(G)(u,v),
 $
 
 where

@@ -588,6 +588,18 @@ In particular, the numerator contains $Delta_1-Delta_2$, not
 $Delta_1+Delta_2$. The identity contribution $Delta=0$ must be treated
 separately and has no descendants.
 
+#remark([
+    Similar treatment we know that the OPE structure is fully fixed by
+    conformal symmetry up to the OPE coefficients. This shows that
+    $C(x, partial)$ is fully fixed once the conformal dimension and
+    spin is given.
+
+    In 2D case, we will see that we have the Virasoro conformal
+    blocks. They are fixed not only by the global conformal symmetry
+    but also the Virasoro symmetry. The OPE structure is fully fixed
+    by the Virasoro symmetry up to the OPE coefficients.
+])
+
 The same coefficient can be obtained directly by inserting the OPE
 into a three-point function. Conformal invariance fixes
 
@@ -752,10 +764,23 @@ $
     lambda_(phi phi cal(O))^2
     G_(Delta,ell) (u,v).
 $
-More explicitly, we have:
+More explicitly, we take a ansatz for OPE as:
 $
-    lr(
-        [C_Delta(x_12, partial_y) C_Delta(x_34, partial_z)
+    phi (x_1)phi (x_2)
+    = sum_(cal(O))
+    lambda_(phi phi cal(O))
+    C_cal(O) (x_12,partial_y)
+    cal(O) (y)|_(y = frac(x_1 + x_2, 2)),
+$
+where $C_cal(O) (x_12,partial_y)$ is a differential operator that is
+fully fixed by conformal symmetry once the quantum numbers
+$(Delta,ell)$ of the exchanged primary $cal(O)$ are specified. The OPE
+is inserted into the four-point function, and the two-point function
+of the exchanged primary is evaluated, we will find the following
+explicit form of the conformal block decomposition:
+$
+    (
+        [C_Delta (x_12, partial_y) C_Delta (x_34, partial_z)
             ⟨phi_Delta (y) phi_Delta (z)⟩]
     )
     |_(y = frac(x_1 + x_2, 2), z = frac(x_3 + x_4, 2))
@@ -769,8 +794,11 @@ The conformal block $G_(Delta,ell) (u,v)$ contains the contribution of
 one exchanged primary of dimension $Delta$ and spin $ell$, together
 with all of its descendants. Once the external dimensions and the
 quantum numbers $(Delta,ell)$ are specified, the block is fixed
-entirely by conformal symmetry.It solves the Casimir differential
-equation with appropriate boundary conditions.
+entirely by conformal symmetry.
+
+One can also get the conformal blocks using a technical approach by
+solving the Casimir equation.
+
 
 // For nonidentical external scalars, the block also depends on the
 // dimension differences $Delta_1-Delta_2$ and $Delta_3-Delta_4$.

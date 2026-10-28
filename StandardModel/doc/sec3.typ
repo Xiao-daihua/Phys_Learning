@@ -159,14 +159,18 @@ $
 $
     cal(A)_3(f_1^-, overline(f)_2^+, gamma_3^-)
     = -sqrt(2) e frac(⟨1 3⟩^2, ⟨1 2⟩),
-$
+$<eq-QED1>
 
 $
     cal(A)_3(f_1^-, overline(f)_2^+, gamma_3^+)
     = sqrt(2) e frac([2 3]^2, [1 2]).
-$
+$<eq-QED2>
 
 === Three-vector amplitudes
+
+Now we consider the three point amplitudes of spin-1 massless
+particles. We leave this discussion in general, and concretely in real
+world this will depict the complex 3 point amplitudes of gluons.
 
 - $(-,-,+)$ Helicity
 
@@ -211,7 +215,7 @@ One can find that for generic spin-1 bosons, the only possible
 three-point amplitudes are the ones listed above:
 
 $
-    cal(A)_3(1^-,2^+,3^+)
+    cal(A)_3(1_a^-,2_b^+,3_c^+)
     = g f^(a b c) frac([2 3]^3, [1 2] [3 1]).
     quad
     cal(A)_3(1_a^-,2_b^-,3_c^+)
@@ -382,14 +386,32 @@ $
     frac(1, P_I^2)
     hat(cal(A))_R (z_I).
 $
+#remark([
+    Notice that we plug in the definition of residue therefore much
+    cancels and the internal propagator is evaluated at the unshifted
+    momentum $P_I^2$.
+])
 
 The sum runs over factorization channels, for each channel, all legs
 in $I$ should be either in the left part or in the right part.
 However, should not double count!! One should also remember to sum
-over the helicities and other DoFs of the inner leg. The subamplitudes
-on both sides are evaluated at $z=z_I$. We may find these
-subamplitudes are on shell amplitudes with fewer external legs and
-complex momenta.
+over the helicities and other DoFs of the inner leg. Remember that one
+should keep the spin of the left and right subamplitude the same, yet
+the Helicity may not be the same especially when we use the all in
+coming convention, due to the direction of the momentum. The
+subamplitudes on both sides are evaluated at $z=z_I$. We may find
+these subamplitudes are on shell amplitudes with fewer external legs
+and complex momenta.
+
+#remark[All Incoming Formalism][
+    We want to work in all incoming formalism, and case with outgoing
+    legs can be converted to a configuration in the all incoming
+    formalism. The existance of internal legs will definitely need us
+    to consider one of the internal legs to be out going, therefore we
+    need to be careful about internal momentum and helicities. This
+    calculational subtlety will be illustrated in the following
+    example of Compton scattering.
+]
 
 #figure(
     image("../assets/2026-10-15-17-33-37.png", width: 60%),
@@ -442,8 +464,8 @@ the external legs.
 === Example: Compton scattering
 
 We consider the QED amplitude of compton scattering while taking the
-electrons and positrons to be massless.
-Consider the QED amplitude
+electrons and positrons to be massless. Consider the QED amplitude in
+all incoming convention with the following helicity configuration:
 
 $
     cal(A)_4(f_1^-, overline(f)_2^+, gamma_3^-, gamma_4^+)
@@ -451,19 +473,17 @@ $
 
 and use the $[3,4⟩$ shift, it is given by:
 $
-    ket(hat(3)) &= ket(3),
-    quad |hat(3)] = |3] + z |4], \
-    ket(hat(4)) &= ket(4) - z ket(3),
-    quad |hat(4)] = |4].
+    ket(hat(3)) & = ket(3),
+                  quad |hat(3)] = |3] + z |4], \
+    ket(hat(4)) & = ket(4) - z ket(3),
+                  quad |hat(4)] = |4].
 $
 The corresponding momentum shift is
 $
-    hat(p)_3
-    &= ket(hat(3)) [hat(3)|
-    = p_3 + z ket(3) [4|, \
-    hat(p)_4
-    &= ket(hat(4)) [hat(4)|
-    = p_4 - z ket(3) [4|.
+    hat(p)_3 & = ket(hat(3)) [hat(3)|
+               = p_3 + z ket(3) [4|, \
+    hat(p)_4 & = ket(hat(4)) [hat(4)|
+               = p_4 - z ket(3) [4|.
 $
 Thus, with $q = ket(3) [4|$,
 $
@@ -530,25 +550,50 @@ $
 Then we calculate the three-point amplitudes on both sides:
 $
     cal(A)_(24)
-    = cal(A)_L (z_(24))
+    = sum_h cal(A)_L (z_(24))
     frac(1, P_(24)^2)
     cal(A)_R (z_(24)).
 $
-All hatted quantities below are evaluated at $z = z_(24)$.
-Using the complex three-point amplitudes of QED,
+All hatted quantities below are evaluated at $z = z_(24)$. Using the
+complex three-point amplitudes of QED, we match the convention of all
+in coming formalism. Notice that here $cal(A)$ contains both incoming
+and out going particles, therefore if we want to use all incoming
+convention, which we assumed in this section's calculation we need
+some modification, the rule is that:
 $
-    cal(A)_(24)
-    &= -2 e^2
-    frac(⟨1 3⟩^2, ⟨1 hat(P)⟩)
-    frac(1, ⟨2 4⟩ [4 2])
-    frac([2 4]^2, [hat(P) 2]) 
-    = 2 e^2
-    frac(
-        ⟨1 3⟩^2 [2 4],
-        ⟨2 4⟩ ⟨1|hat(P)|2]
-    ) 
-    = -2 e^2
-    frac(⟨1 3⟩^2, ⟨2 4⟩ ⟨1 hat(4)⟩).
+    "outgoing" a(p,h) = "incoming" overline(a)(-p,-h)
+$
+We want to calculate the 4 point amplitude with all incoming
+convention, therefore, the only out going leg of the calculation is
+the internal leg, which one is outgoing and the other is incoming. We
+here choose $P = p_2 + p_4$ therefore the right piece is out going and
+the left piece is incoming. Therefore, we have the following three
+point amplitudes:
+$
+    cal(A)_L = cal(A)_3 (f_1^-, overline(f)_(hat(P))^+, gamma_(3)^-) quad cal(A)_R = cal(A)_3 (f_(-hat(P))^-, overline(f)_2^+, gamma_(hat(4))^+)
+$
+the RHS amplitude is the incoming formalism amplitude. With this
+change we can use @eq-QED1 and @eq-QED2 to calculate the three point
+amplitudes. Therefore we have:
+
+#remark([
+    There is also a calculational convention that what is
+    $|-P chevron.r$ and $|-P]$. The result is that we reverse the ket
+    but not the square ket.
+    $ |-p chevron.r = - |p chevron.r,| - p] = + |p ] $
+])
+$
+    cal(A)_(24) & = -2 e^2
+                  frac(⟨1 3⟩^2, ⟨1 hat(P)⟩)
+                  frac(1, ⟨2 4⟩ [4 2])
+                  frac([2 4]^2, [hat(P) 2])
+                  = 2 e^2
+                  frac(
+                      ⟨1 3⟩^2 [2 4],
+                      ⟨2 4⟩ ⟨1|hat(P)|2]
+                  )
+                  = -2 e^2
+                  frac(⟨1 3⟩^2, ⟨2 4⟩ ⟨1 hat(4)⟩).
 $
 Here we used $[4 2] = -[2 4]$ and the on-shell identity
 $
@@ -557,13 +602,13 @@ $
 $
 Since $hat(P) = p_2 + hat(p)_4$,
 $
-    ⟨1|hat(P)|2]
-    &= ⟨1|(p_2 + hat(p)_4)|2] \
-    &= ⟨1 2⟩ [2 2]
-        + ⟨1 hat(4)⟩ [hat(4) 2] \
-    &= ⟨1 hat(4)⟩ [4 2],
+    ⟨1|hat(P)|2] & = ⟨1|(p_2 + hat(p)_4)|2] \
+                 & = ⟨1 2⟩ [2 2]
+                   + ⟨1 hat(4)⟩ [hat(4) 2] \
+                 & = ⟨1 hat(4)⟩ [4 2],
 $
-where $[2 2] = 0$ and $|hat(4)] = |4]$. Then we plug in the result of $⟨1 hat(4)⟩$ at the pole to get:
+where $[2 2] = 0$ and $|hat(4)] = |4]$. Then we plug in the result of
+$⟨1 hat(4)⟩$ at the pole to get:
 $
     cal(A)_(24)
     = 2 e^2
@@ -584,7 +629,7 @@ $
         ⟨1 3⟩^2 ⟨2 3⟩,
         ⟨2 4⟩⟨1 2⟩⟨3 4⟩
     ),
-quad 
+    quad
     cal(A)_(14)
     = -2e^2
     frac(
@@ -616,8 +661,9 @@ $
     cal(A)_4(f_1^-, overline(f)_2^+, gamma_3^-, gamma_4^+)
     = -2e^2 frac(⟨1 3⟩^2, ⟨1 4⟩⟨2 4⟩).
 $
-One can verify that this result agrees with the Feynman-diagram calculation of
-the same amplitude.
+One can verify that this result agrees with the Feynman-diagram
+calculation of the same amplitude. Of course this is in all incoming
+convention.
 
 === Example: Compton scattering with different shifts
 
@@ -630,20 +676,19 @@ useful consistency condition.
 
 We use the $[3,2⟩$ shift:
 $
-    ket(hat(3)) &= ket(3),
-    quad |hat(3)] = |3] + z |2], \
-    ket(hat(2)) &= ket(2) - z ket(3),
-    quad |hat(2)] = |2].
+    ket(hat(3)) & = ket(3),
+                  quad |hat(3)] = |3] + z |2], \
+    ket(hat(2)) & = ket(2) - z ket(3),
+                  quad |hat(2)] = |2].
 $
 Thus, only the square spinor of photon $3$ and the angle spinor of
-antifermion $2$ are shifted. Defining $q = ket(3) [2|$, the momenta become
+antifermion $2$ are shifted. Defining $q = ket(3) [2|$, the momenta
+become
 $
-    hat(p)_3
-    &= ket(3) ([3| + z [2|)
-    = p_3 + z q, \
-    hat(p)_2
-    &= (ket(2) - z ket(3)) [2|
-    = p_2 - z q.
+    hat(p)_3 & = ket(3) ([3| + z [2|)
+               = p_3 + z q, \
+    hat(p)_2 & = (ket(2) - z ket(3)) [2|
+               = p_2 - z q.
 $
 Legs $1,4$ remain unchanged. The shifted momenta remain null, and
 $hat(p)_2 + hat(p)_3 = p_2 + p_3$.
@@ -653,8 +698,8 @@ $hat(p)_2 + hat(p)_3 = p_2 + p_3$.
 // and fermion propagators along the shifted line are $O(1)$, giving
 // $hat(cal(A))_4 (z) = O(z^(-1))$ and hence $B_4 = 0$.
 
-Only the $(24)|(13)$ channel contributes: the $(14)|(23)$ channel
-is independent of $z$, while the $(12)|(34)$ channel requires a
+Only the $(24)|(13)$ channel contributes: the $(14)|(23)$ channel is
+independent of $z$, while the $(12)|(34)$ channel requires a
 three-photon amplitude, which vanishes in tree-level QED.
 
 The internal momentum is
@@ -671,35 +716,33 @@ $
     z_(24) = frac(⟨2 4⟩, ⟨3 4⟩).
 $
 
-All hatted quantities below are evaluated at $z = z_(24)$.
-Using the three-point QED amplitudes with the same conventions as above,
+All hatted quantities below are evaluated at $z = z_(24)$. Using the
+three-point QED amplitudes with the same conventions as above,
 $
-    cal(A)_4
-    &= cal(A)_L (z_(24))
-        frac(1, P_(24)^2)
-        cal(A)_R (z_(24)) \
-    &= -2 e^2
-        frac(⟨1 3⟩^2, ⟨1 hat(P)⟩)
-        frac(1, ⟨2 4⟩ [4 2])
-        frac([2 4]^2, [hat(P) 2]) \
-    &= 2 e^2
-        frac(
-            ⟨1 3⟩^2 [2 4],
-            ⟨2 4⟩ ⟨1|hat(P)|2]
-        ).
+    cal(A)_4 & = cal(A)_L (z_(24))
+               frac(1, P_(24)^2)
+               cal(A)_R (z_(24)) \
+             & = -2 e^2
+               frac(⟨1 3⟩^2, ⟨1 hat(P)⟩)
+               frac(1, ⟨2 4⟩ [4 2])
+               frac([2 4]^2, [hat(P) 2]) \
+             & = 2 e^2
+               frac(
+                   ⟨1 3⟩^2 [2 4],
+                   ⟨2 4⟩ ⟨1|hat(P)|2]
+               ).
 $
-Here $P_(24)^2$ is the unshifted propagator denominator in the
-BCFW formula. Since $hat(P)$ is on shell,
+Here $P_(24)^2$ is the unshifted propagator denominator in the BCFW
+formula. Since $hat(P)$ is on shell,
 $
     ⟨1 hat(P)⟩ [hat(P) 2]
     = ⟨1|hat(P)|2].
 $
 Moreover, using $|hat(2)] = |2]$,
 $
-    ⟨1|hat(P)|2]
-    &= ⟨1|(hat(p)_2 + p_4)|2] \
-    &= ⟨1 hat(2)⟩ [hat(2) 2] + ⟨1 4⟩ [4 2] \
-    &= ⟨1 4⟩ [4 2].
+    ⟨1|hat(P)|2] & = ⟨1|(hat(p)_2 + p_4)|2] \
+                 & = ⟨1 hat(2)⟩ [hat(2) 2] + ⟨1 4⟩ [4 2] \
+                 & = ⟨1 4⟩ [4 2].
 $
 Therefore, using $[2 4] = -[4 2]$,
 $
@@ -709,8 +752,10 @@ $
 
 === Adding color: the Lie algebra from on-shell consistency
 
-The fact that different choice of shift give the same result in fact heavily constrain the interaction structure of the theory.
-Let a generic fermion-fermion-vector three-point amplitude be the following, which have some color structure (the index is now generic):
+The fact that different choice of shift give the same result in fact
+heavily constrain the interaction structure of the theory. Let a
+generic fermion-fermion-vector three-point amplitude be the following,
+which have some color structure (the index is now generic):
 $
     cal(A)_3(f_i^-, overline(f)_j^+, g_A^-)
     = tensor(T, +A, -i, -j) frac(⟨1 3⟩^2, ⟨1 2⟩).
@@ -739,7 +784,9 @@ $
         ⟨1 2⟩⟨3 4⟩⟨4 1⟩
     ).
 $
-The second term comes from we admit a three-gauge-boson vertex with a cubic coupling $f_(A B C)$, which is totally antisymmetric in its indices. This structure is quite general to admit.
+The second term comes from we admit a three-gauge-boson vertex with a
+cubic coupling $f_(A B C)$, which is totally antisymmetric in its
+indices. This structure is quite general to admit.
 
 Requiring both constructions to agree forces the couplings to close
 under a Lie algebra. With Hermitian generators,
@@ -761,29 +808,62 @@ coupling, the same relation is written without the explicit $i$. Thus
 locality, factorization, and shift independence already imply the
 Lie-algebra structure of the gauge couplings.
 
-== Vanishing sectors, MHV amplitudes, and Parke-Taylor
+== MHV Amplitudes
 
-=== Helicity selection and color ordering
+=== MHV Amplitude and Color Ordering
 
-At tree level, pure Yang-Mills amplitudes with all equal helicities
+At tree level, BCFW recursion and helicity selection rules that the
+only nonzero three-point amplitudes are $(-,-,+)$ and $(-,+,+)$,
+strongly constrain the helicity structure of nonvanishing pure
+yang-Mills amplitudes.
+
+#remark([BCFW recursion only works if the boundary term vanishes
+    $B_n = 0$. This is non-trivial and constraint the external
+    helicity of the shifted legs. Here we just assume that our
+    calculation works using BCFW.])
+
+In particular, pure Yang-Mills amplitudes with all equal helicities
 vanish. The same is true when only one gluon has the opposite
 helicity:
-
 $
     A_n (1^-,2^-,dots,n^-) = 0,
     quad
     A_n (1^+,2^-,dots,n^-) = 0.
 $
 
-Parity gives the corresponding all-plus and one-minus statements.
-These results follow inductively from BCFW recursion because every
-possible factorization contains a vanishing lower-point amplitude.
+Parity gives the corresponding all-plus and one-minus statements. We
+illustrate them at 4 point level.
 
+- $A_4(1^-,2^-,3^-,4^-) = 0$
+
+The first result follows directly from the vanishing of 3 point
+function due to the helicity selection rule. We can shift the 1, 4
+legs and get the following channels:
+
+#figure(
+    image("../assets/4minusva.png", width: 60%),
+) <fig-4minusva>
+
+- $A_4(1^+,2^-,3^-,4^-) = 0$
+
+Here we still use the $[1,4⟩$ shift. The only possible non-vanishing
+factor is that:
+$
+    A_L = cal(A)_3 (hat(1)^+, 2^-,(-hat(P))^-), wide A_R = cal(A)_3 (hat(P)^+, 3^-, hat(4)^-) .
+$
+The left subamplitude vanishes due to the helicity selection rule of
+only $| ]$ or $| chevron.r$ can survive.
+
+
+// These results follow inductively from BCFW recursion because every
+// possible factorization contains a vanishing lower-point amplitude.
+
+One can make believe that these results hold for all $n$ by induction.
 The first nonzero generic tree amplitudes have two negative-helicity
 gluons and are called MHV amplitudes:
 
 $
-    A_n(1^-,2^-,3^+,dots,n^+).
+    A_n (1^-,2^-,3^+,dots,n^+).
 $
 
 The full Yang-Mills amplitude can be decomposed into color-ordered
@@ -792,26 +872,36 @@ partial amplitudes,
 $
     cal(A)_n (1^(a_1),dots,n^(a_n))
     = g^(n-2)
-    sum_(sigma in S_n/Z_n)
-    A_n (sigma(1),dots,sigma(n))
+    sum_(sigma in S_(n-1))
+    A_n (1, sigma(2),dots,sigma(n))
     "tr"(
-        T^(a_(sigma(1))) dots T^(a_(sigma(n)))
+        T^(a_1) T^(a_(sigma(2))) dots T^(a_(sigma(n)))
     ).
 $
 
 The partial amplitude $A_n$ is associated with a fixed cyclic
-ordering. Its physical poles occur only when adjacent ordered momenta
-become collinear or when sums of cyclically adjacent momenta go on
-shell.
+ordering. We call this the *color ordered amplitude*. One can
+understand as we can factorize the color structure from the kinematice
+structure.
 
+// Its physical poles occur only when adjacent ordered momenta
+// become collinear or when sums of cyclically adjacent momenta go on
+// shell.
+//
 
+By definition, the color-ordered amplitude is defined by such
+composition of the full Yang-Mills amplitude. However, it can also be
+equivalently calculated from Feymann rules with summing over certain
+Feymann diagrams but not all. We will not go into the details of this,
+however, you should make believe that we can use the calculation of
+diagrams to calculate the color-ordered amplitude. And therefore we
+can use BCFW recursion to calculate the color-ordered amplitude at
+tree level.
 
+=== Parke-Taylor formula
 
-=== Four-point MHV amplitude and the n-point formula
-
-For the ordering $(1,2,3,4)$, BCFW recursion gives, in the overall
-sign convention of the handwritten notes,
-
+For the ordering $(1,2,3,4)$, BCFW recursion gives the color ordered
+diagram as:
 $
     A_4(1^-,2^-,3^+,4^+)
     = -g^2
@@ -827,7 +917,7 @@ Suppressing the overall coupling and convention-dependent phase
 suggests the $n$-point ansatz
 
 $
-    A_n(1^-,2^-,3^+,dots,n^+)
+    A_n (1^-,2^-,3^+,dots,n^+)
     = frac(
         ⟨1 2⟩^4,
         ⟨1 2⟩⟨2 3⟩ dots ⟨n-1,n⟩⟨n 1⟩
@@ -872,7 +962,7 @@ Substituting the induction hypothesis for the left subamplitude and
 the appropriate three-point amplitude on the right yields
 
 $
-    A_n(1^-,2^-,3^+,dots,n^+)
+    A_n (1^-,2^-,3^+,dots,n^+)
     = frac(
         ⟨1 2⟩^4,
         ⟨1 2⟩⟨2 3⟩ dots ⟨n-1,n⟩⟨n 1⟩
@@ -882,7 +972,7 @@ $
 More generally, if the two negative-helicity legs are $r$ and $s$,
 
 $
-    A_n(1^+,dots,r^-,dots,s^-,dots,n^+)
+    A_n (1^+,dots,r^-,dots,s^-,dots,n^+)
     = frac(
         ⟨r s⟩^4,
         product_(a=1)^n ⟨a,a+1⟩
@@ -894,8 +984,8 @@ $
 This is the Parke-Taylor formula for color-ordered tree-level gluon
 amplitudes.
 
-Amplitudes with three negative helicities are called NMHV; more
-generally, amplitudes with $k+2$ negative-helicity gluons are
-$"N"^k "MHV"$. BCFW recursion expresses each sector in terms of
-lower-point amplitudes. In QCD this classification is fundamentally a
-tree-level organization; loop amplitudes have a richer structure.
+// Amplitudes with three negative helicities are called NMHV; more
+// generally, amplitudes with $k+2$ negative-helicity gluons are
+// $"N"^k "MHV"$. BCFW recursion expresses each sector in terms of
+// lower-point amplitudes. In QCD this classification is fundamentally a
+// tree-level organization; loop amplitudes have a richer structure.
