@@ -3,6 +3,8 @@
 
 = Path Integral Formulation
 
+#YL([I haven't summarize this section myself.])
+
 == From canonical quantisation to path integrals
 
 Our goal is to describe the dynamics of a quantum system. In canonical quantisation, we start from a classical Lagrangian, identify conjugate momenta, and impose commutation relations. The path integral is another route from the classical theory to the quantum theory.
@@ -776,7 +778,7 @@ Thus the Euclidean amputated vertex is $-lambda$. Continuing to Minkowski signat
 
 With the Fourier convention above, each derivative on a field of incoming momentum $p$ produces $-i p_mu$. A local interaction takes the form
 $
-  S_"int"[phi]
+  S_"int" [phi]
   = integral product_(j=1)^L
       frac(upright(d)^4 p_j,(2pi)^4)
     (2pi)^4 delta^4 lr(sum_(j=1)^L p_j)
