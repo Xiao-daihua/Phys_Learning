@@ -2,13 +2,15 @@
 #import "env/lib.typ": *
 
 #show: notetemp.with(
-  title: [Template of Typst Note],
+  title: [S Matrix Bootstrap],
   author: [Yu Liu],
-  abstract: [This is a template of Typst note ],
+  abstract: [ ],
 )
-Main Text 
 
 #include "doc/sec1.typ"
+
+#pagebreak()
+#include "doc/sec2.typ"
 
 #pagebreak()
 #bibliography("references.bib")

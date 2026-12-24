@@ -376,6 +376,13 @@ gives a nonzero commutator with some local operator. This implies that
 every broken generator gives a massless mode. This is the Goldstone
 theorem.
 
+#remark[Why Boson][
+    It seems that we only shown that there is a massless mode, but we
+    haven't shown that it is a boson. The reason is that we are
+    assuming a charge to be bosonic operator. A state created by a
+    bosonic operator acting on vaccum should be a bosonic state.
+]
+
 // A nonzero
 // time-independent commutator requires spectral weight reaching zero
 // energy there. In a relativistic theory this is the massless Goldstone
@@ -435,16 +442,18 @@ commutation.
 // momentum $p$. One can think of acting a creation operator on the
 // vacuum to create this state.
 
-The operator $eta(0)$ and the current should both connect the vacuum to the
-one-particle state $|eta(p)⟩$, by a similar argument as above section:
+The operator $eta(0)$ and the current should both connect the vacuum
+to the one-particle state $|eta(p)⟩$, by a similar argument as above
+section:
 $
-    ⟨eta(p)|eta(0)|0⟩&!=0, quad  ⟨0|J_0 (0)|eta(p)⟩&!=0.
+    ⟨eta(p)|eta(0)|0⟩ & !=0, quad ⟨0|J_0 (0)|eta(p)⟩ & !=0.
 $
-By normalizing $⟨eta(p)|eta(0)|0⟩=1$, then plug into the commutation relation:
+By normalizing $⟨eta(p)|eta(0)|0⟩=1$, then plug into the commutation
+relation:
 $
-    &integral frac(upright(d)^3 p, 2p_0) delta^3 (bold(p))
-    \(⟨0|J_0 (0)|eta(p)⟩⟨eta(p)|eta(0)|0⟩  -⟨0|eta(0)|eta(p)⟩⟨eta(p)|J_0 (0)|0⟩\)
-    =-i v
+    & integral frac(upright(d)^3 p, 2p_0) delta^3 (bold(p))
+      \(⟨0|J_0 (0)|eta(p)⟩⟨eta(p)|eta(0)|0⟩ -⟨0|eta(0)|eta(p)⟩⟨eta(p)|J_0 (0)|0⟩\)
+      =-i v
 $
 is satisfied for
 $
@@ -456,7 +465,8 @@ $
     ⟨0|J_mu (0)|eta(p)⟩=-i v p_mu.
 $
 #remark([
-  This is due to the fact that $p^mu$ is the only available Lorentz vector.
+    This is due to the fact that $p^mu$ is the only available Lorentz
+    vector.
 ])
 
 Notice taking a drivative of the current gives:
@@ -466,8 +476,11 @@ $
     =-v p^2
     =-v m_eta^2,
 $
-so current conservation implies $m_eta=0$. (This is derived by using the spacetime translation operator act on the current operator $J^mu (x) = e^(i P dot x) J^mu (0) e^(-i P dot x)$, and then using the fact that $P^mu |eta(p)⟩ = p^mu |eta(p)⟩$.)
-We now see the Goldstone boson mode in a concrete example.
+so current conservation implies $m_eta=0$. (This is derived by using
+the spacetime translation operator act on the current operator
+$J^mu (x) = e^(i P dot x) J^mu (0) e^(-i P dot x)$, and then using the
+fact that $P^mu |eta(p)⟩ = p^mu |eta(p)⟩$.) We now see the Goldstone
+boson mode in a concrete example.
 
 
 // For example, inserting these matrix elements into the equal-time
@@ -494,7 +507,8 @@ We now see the Goldstone boson mode in a concrete example.
 
 == Linear and nonlinear sigma models
 
-We now focus on the SSB of sigma models with a $"SU"(2)_L times "SU"(2)_R$ symmetry.
+We now focus on the SSB of sigma models with a
+$"SU"(2)_L times "SU"(2)_R$ symmetry.
 
 === The $"SU"(2)_L times "SU"(2)_R$ linear model
 
@@ -508,15 +522,15 @@ $
 //   Note that $Sigma $ is a special kind of 2 times 2 complex matrix. We choose such matrix to implement the $"SU"(2)_L times "SU"(2)_R$ symmetry. The $sigma $ and $pi^a $ are real scalar fields. ])
 
 #remark([
-  Note that $Sigma$ is not a general $2 times 2$ complex matrix. Since
-  $sigma$ and $pi^a$ are real scalar fields, it has only 4 real degrees of
-  freedom and can be written as
-  $
-      Sigma=rho U, quad rho=sqrt(sigma^2+bold(pi)^2), quad U in "SU"(2).
-  $
-  This form is preserved by $Sigma -> L Sigma R^dagger$, so it is the
-  minimal choice that realizes the $"SU"(2)_L times "SU"(2)_R$ symmetry
-  linearly.
+    Note that $Sigma$ is not a general $2 times 2$ complex matrix.
+    Since $sigma$ and $pi^a$ are real scalar fields, it has only 4
+    real degrees of freedom and can be written as
+    $
+        Sigma=rho U, quad rho=sqrt(sigma^2+bold(pi)^2), quad U in "SU"(2).
+    $
+    This form is preserved by $Sigma -> L Sigma R^dagger$, so it is
+    the minimal choice that realizes the $"SU"(2)_L times "SU"(2)_R$
+    symmetry linearly.
 ])
 
 Consider
@@ -560,7 +574,8 @@ $
     m_(tilde(sigma))^2=2lambda v^2=2mu^2.
 $
 
-The vacuum matrix is $⟨Sigma⟩=v bold(1)$. It is invariant under $L=R$ transformation, giving
+The vacuum matrix is $⟨Sigma⟩=v bold(1)$. It is invariant under $L=R$
+transformation, giving
 $
     "SU"(2)_L times "SU"(2)_R->"SU"(2)_V.
 $
@@ -579,14 +594,15 @@ $
     delta sigma=theta^a pi^a,
     quad delta pi^a=-theta^a sigma.
 $
-We can see that under the broken axial transformation, $sigma $ field transform.
-At $sigma=v+tilde(sigma)$, the latter includes the shift
+We can see that under the broken axial transformation, $sigma$ field
+transform. At $sigma=v+tilde(sigma)$, the latter includes the shift
 $delta pi^a=-v theta^a-theta^a tilde(sigma)$.
 
 === Square-root coordinates
 
-Different field coordinates can describe the same theory, due to the fact that field is just an integral variable in the theory. Introduce a
-radial field $s$ and three coordinates $bold(phi)$ by
+Different field coordinates can describe the same theory, due to the
+fact that field is just an integral variable in the theory. Introduce
+a radial field $s$ and three coordinates $bold(phi)$ by
 $
     Sigma=frac(v+s, v)
     (sqrt(v^2-bold(phi)^2)bold(1)+i tau^a phi^a).
@@ -616,8 +632,10 @@ $
         )).
 $
 
-The potential is independent of the pion coordinates, we only have $s $ in the potential. $s $ and $phi $ interactions are derivative interactions, although this fact was
-hidden in the Cartesian representation.
+The potential is independent of the pion coordinates, we only have $s$
+in the potential. $s$ and $phi$ interactions are derivative
+interactions, although this fact was hidden in the Cartesian
+representation.
 
 === Exponential coordinates and the nonlinear sigma model
 
@@ -639,9 +657,8 @@ $
 Again, all pion dependence is in derivatives.
 // The radial dependence
 // ensures $frac(1, 2)"Tr"(Sigma^dagger Sigma)=(v+s)^2$;
-Setting the
-heavy radial mode to its vacuum value gives the leading low-energy
-nonlinear sigma model,
+Setting the heavy radial mode to its vacuum value gives the leading
+low-energy nonlinear sigma model,
 $
     cal(L)_"NLSM"
     =frac(v^2, 4)"Tr"(partial_mu U^dagger partial^mu U)+dots.
@@ -661,7 +678,8 @@ $
     phi^a=pi'^a (1-frac(r^2, 6v^2)+dots).
 $
 
-Both sets agree to linear order near the vacuum of the original SSB theory.
+Both sets agree to linear order near the vacuum of the original SSB
+theory.
 
 === Representation independence and pion scattering
 
@@ -682,7 +700,8 @@ $
     -lambda v tilde(sigma)bold(pi)^2+dots.
 $
 
-The four-pion contact diagram and radial-exchange diagram given by above 2 interactions
+The four-pion contact diagram and radial-exchange diagram given by
+above 2 interactions
 $
     i cal(M)
     =-2i lambda+(-2i lambda v)^2 frac(i, q^2-m_(tilde(sigma))^2)
@@ -698,7 +717,8 @@ $
 
 The amplitude vanishes as $q^2->0$. The constant parts of the two
 diagrams cancel even though the Cartesian interactions contain no
-derivatives, we still see an explicit $q^2 $ dependence in the amplitude.
+derivatives, we still see an explicit $q^2$ dependence in the
+amplitude.
 
 
 - Square-root Coordinates
@@ -716,7 +736,8 @@ $
 
 The first term supplies the leading two-derivative four-pion vertex.
 Each radial-pion vertex has two powers of momentum, so radial exchange
-begins at order $q^4$. Therefore we only consider the first term, which gives:
+begins at order $q^4$. Therefore we only consider the first term,
+which gives:
 $
     i cal(M)=frac(i q^2, v^2)+dots,
 $

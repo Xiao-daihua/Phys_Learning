@@ -4,7 +4,7 @@
 #show: notetemp.with(
     title: [The Standard Model],
     author: [Yu Liu],
-    abstract: [],
+    abstract: [Lecture notes on the Standard Model of particle physics.],
 )
 
 #include "doc/sec1.typ"
@@ -29,6 +29,19 @@
 
 #pagebreak()
 #include "doc/sec8.typ"
+
+#pagebreak()
+#include "doc/sec9.typ"
+
+#pagebreak()
+#include "doc/sec10.typ"
+
+#pagebreak()
+#include "doc/sec11.typ"
+
+#pagebreak()
+#include "doc/sec12.typ"
+
 
 #pagebreak()
 #bibliography("references.bib")

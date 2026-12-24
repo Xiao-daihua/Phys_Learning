@@ -1,24 +1,37 @@
 #import "../env/lib.typ": *
 = Electroweak Theory
 
-- Peskin 20.2
-- Cheng--Li 11.2
-- Schwartz 29
+// - Peskin 20.2
+// - Cheng--Li 11.2
+// - Schwartz 29
+//
+// In this lecture we will describe the electroweak sector of the SM.
 
-In this lecture we will describe the electroweak sector of the SM.
+== Higgsed $"SU"(2)$ Model and Fermions
 
-== The $"SU"(2)$ Model
+=== Higgsed $"SU"(2)$ Gauge Theory
 
-=== Charged Vectors
+// This is compatible with muon decay, as it may be explained by the
+// existence of heavy charged massive vectors.
 
-We just saw how SSB for an $"SO"(3)$ gauge theory leads to two massive vector bosons charged under the unbroken $"U"(1)$.
+// The fact that the $"SU"(2)$ ($≃ "SO"(3)$ perturbatively) model
+// contains charged vectors can be seen from the algebra.
 
-This is compatible with muon decay, as it may be explained by the existence of heavy charged massive vectors.
 
-The fact that the $"SU"(2)$ ($≃ "SO"(3)$ perturbatively) model contains charged vectors can be seen from the algebra. Under $"SU"(2)$, $Omega = e^(i alpha_a (x) tau^a)$,
+
+We just saw how SSB for an $"SO"(3)$ gauge theory leads to two massive
+vector bosons charged under the "unbroken" $"U"(1)$ gauge symmetry.
+Similar things happens in SU(2) theory. We consider a Higgsed
+$"SU"(2)$ gauge theory: Under $"SU"(2)$ gauge transformation,
+$Omega = e^(i alpha_a (x) tau^a)$,
 $
     W_mu -> Omega W_mu Omega^(-1) + i Omega partial_mu Omega^(-1).
 $
+#remark([
+    Unfortunately, here we use $tau^a$ as the generator of SU(2)
+    instead of the pauli matrices $sigma^a$. The relation is
+    $tau^a = sigma^a slash 2$.
+])
 
 Write the $W_mu$ matrix as
 $
@@ -28,7 +41,9 @@ $
     ).
 $
 
-Focus on transformations with $alpha_1 = alpha_2 = 0$. Taking $alpha_3 equiv alpha$ constant,
+Focus on transformations with $alpha_1 = alpha_2 = 0$. Taking
+$alpha_3 equiv alpha$ constant, (understand it as the "unbroken" gauge
+symmetry after Higgs)
 $
     W_mu -> e^(i alpha tau^3) W_mu e^(-i alpha tau^3)
     &approx W_mu + i alpha [tau^3, W_mu] \
@@ -38,24 +53,54 @@ $
     ).
 $
 
-Some of the $W$'s transform under this $"U"(1) subset "SU"(2)$ subgroup, since $tau^3$ does not commute with all $"SU"(2)$ generators:
+Some of the $W$'s transform under this $"U"(1) subset "SU"(2)$
+subgroup, since $tau^3$ does not commute with all $"SU"(2)$
+generators:
 $
     W_mu^3 &: quad delta W_mu^3 = 0
-        && quad -> quad "neutral", \
+    && quad -> quad "neutral", \
     W_mu^+ equiv frac(W_mu^1 - i W_mu^2, sqrt(2)) &: quad delta W_mu^+ = i alpha W_mu^+
-        && quad -> quad "charge +1", \
+    && quad -> quad "charge +1", \
     W_mu^- equiv frac(W_mu^1 + i W_mu^2, sqrt(2)) &: quad delta W_mu^- = -i alpha W_mu^-
-        && quad -> quad "charge -1".
+    && quad -> quad "charge -1".
 $
 
-One can check that the field strength
+#remark([
+    We should be very careful about what we mean by "charged" and
+    "neutral". Cause under the U(1) subgroup all gauge field do
+    transform. But we call $W^3$ "neutral" because it transform as a
+    gauge field and do not transform if the parameter $alpha$ is a
+    constant, while $W^±$ transform as a normal U(1) charged field. We
+    will be constantly using this language, so be careful what we
+    actually means.
+
+    A reminder on what "charge" means, I understand it as the
+    representation of the field transform under certain symmetry
+    group.
+])
+
+We can see that under potential Higgsing, the $"SU"(2)$ gauge theory
+contains two charged massive vectors that are charged under the
+unbroken $"U"(1)$ gauge group.
+
+Besides, one can check that the field strength
 $
     W_(mu nu) = W_(mu nu)^a tau^a
     = partial_mu W_nu - partial_nu W_mu - i [tau^a, tau^b] W_mu^a W_nu^b
 $
-can be written in terms of a "photon" $W_mu^3$ and two charged vectors with $D_mu = partial_mu - i W_mu^3$.
+can be written in terms of a "photon" $W_mu^3$ and two charged vectors
+with $D_mu = partial_mu - i W_mu^3$. This gives a theory of photon
+coupling to charged massive vectors.
 
 === Coupling to Matter
+
+#remark([
+    This subsection we change from the absorbed gauge field used in
+    the above section to the canonical gauge field. But we won't
+    change the notation. So I mark it here to avoid confusion. We
+    change this because we want an explicit coupling in the
+    interaction term.
+])
 
 We can introduce a Dirac fermion in the fundamental of $"SU"(2)$:
 $
@@ -66,50 +111,60 @@ $
 
 The free Lagrangian is
 $
-    cal(L)
-    &= i overline(psi)_1 cancel(partial) psi_1 + i overline(psi)_2 cancel(partial) psi_2
-        - m overline(psi)_1 psi_1 - m overline(psi)_2 psi_2 \
-    &= i overline(psi) cancel(partial) psi - m overline(psi) psi.
+    cal(L) & = i overline(psi)_1 cancel(partial) psi_1 + i overline(psi)_2 cancel(partial) psi_2
+             - m overline(psi)_1 psi_1 - m overline(psi)_2 psi_2 \
+           & = i overline(psi) cancel(partial) psi - m overline(psi) psi.
 $
 
-So $m_1 = m_2 = m$ is consistent with $"SU"(2)$. Fermion interactions are fully specified by
+So $m_1 = m_2 = m$ is consistent with having a $"SU"(2)$ global
+symmetry. Fermion interactions are fully specified by
 $
     D_mu psi = partial_mu psi - i g W_mu^a tau^a psi,
 $
 which leads to
 $
-    cal(L)_"int"
-    &= g overline(psi) gamma^mu tau^a psi W_mu^a \
-    &= g (tau^a)_i^j overline(psi)^i gamma^mu psi_j W_mu^a,
+    cal(L)_"int" = g overline(psi) gamma^mu tau^a psi W_mu^a
+    = g (tau^a)_(i j) overline(psi)_i gamma^mu psi_j W_mu^a,
 $
 leading to the vertex:
 $
-    overline(psi)^i psi_j W_mu^a : quad i g (tau^a)_i^j gamma^mu.
+    overline(psi)_i psi_j W_mu^a : quad i g (tau^a)_(i j) gamma^mu.
 $
 
-We can write it more explicitly in terms of $W^±, W^3$. Note that the two components have charge
+We can write it more explicitly in terms of $W^±, W^3$. Note that the
+two components have U(1) charge
 $
     Q(psi_1) = + frac(1, 2),
     quad
     Q(psi_2) = - frac(1, 2).
 $
-
-So, using
+Under the $"U"(1)$ subgroup generated by $tau^3$.
+#remark([
+    Remember that the U(1) subgroup generated by $tau^3$, so if a
+    field transform as $psi -> e^(i alpha tau^3) psi$, then
+    $psi_1 -> e^(i alpha / 2) psi_1$ and
+    $psi_2 -> e^(-i alpha / 2) psi_2$. So the U(1) charges are $+1/2$
+    and $-1/2$ respectively. This may be a bit confusing, due to the
+    language we use.
+])
+using
 $
     W_mu = frac(1, 2) mat(
         W^3, sqrt(2) W^+;
         sqrt(2) W^-, -W^3
     ),
 $
+we can get the interaction Lagrangian, in terms of $W^±, W^3$:
 $
-    cal(L)_"int"
-    &= frac(g, 2) overline(psi)_1 cancel(W)^3 psi_1
-        - frac(g, 2) overline(psi)_2 cancel(W)^3 psi_2 \
-    &quad + frac(g, sqrt(2)) overline(psi)_1 cancel(W)^+ psi_2
-        + frac(g, sqrt(2)) overline(psi)_2 cancel(W)^- psi_1.
+    cal(L)_"int" = frac(g, 2) overline(psi)_1 cancel(W)^3 psi_1
+    - frac(g, 2) overline(psi)_2 cancel(W)^3 psi_2
+    quad + frac(g, sqrt(2)) overline(psi)_1 cancel(W)^+ psi_2
+    + frac(g, sqrt(2)) overline(psi)_2 cancel(W)^- psi_1.
 $
-
-So fermion interactions with $W^3$ are diagonal and proportional to fermion charge:
+One may notice that the last two terms are U(1) gauge invariant, which
+makes sense.(first two terms are not, but if combined with the kinetic
+term, they are.) So fermion interactions with $W^3$ are diagonal and
+proportional to fermion charge:
 $
     overline(psi)_1 psi_1 W^3 : quad i frac(g, 2) gamma^mu,
     wide
@@ -122,78 +177,92 @@ $
     overline(psi)_2 psi_1 W^- : quad i frac(g, sqrt(2)) gamma^mu.
 $
 
-These are "charged current interactions", since they induce interactions among different components of the doublet.
+These are "charged current interactions", since they induce
+interactions among different components of the doublet.
 
-However, this $"SU"(2)$ model fails at the experimental level: Nature has neutral currents as well, and it is chiral.
+
+This is a very tempting model for the real world. However, this
+$"SU"(2)$ model fails at the experimental level.
+
 
 == Higgs Mechanism in the SM
 
-=== The Gauge Group $"SU"(2)_L times "U"(1)_Y$
 
-Since we must add a vector current which is neutral, we need at least another generator. The simplest option might be
-$
-    "SU"(2) times "U"(1),
-$
-which turns out to define the electroweak part of the SM:
+// Experiments shows us that we must add a vector current (some term
+// couple to vector field) which is neutral, we need at least another
+// generator. The simplest option might be
+
+// The gauge group of the SM is
+// $
+//     "SU"(2) times "U"(1),
+// $
+// which turns out to define the electroweak part of the SM:
+
+
+The gauge group of the SM electroweak sector is:
 $
     cal(G)_"SM" = "SU"(2)_L times "U"(1)_Y.
 $
 
 - $L$ stands for "left", for reasons that will be evident.
-- $Y$ stands for "hypercharge". This name is historical, going back to the classification of hadrons.
+- $Y$ stands for "hypercharge". This name is historical, going back to
+    the classification of hadrons.
 
-Note that $"U"(1)_Y != "U"(1)_"em"$. In fact, the SM Higgs mechanism is defined by the symmetry breaking pattern
+Note that $"U"(1)_Y != "U"(1)_"em"$. In fact, the SM Higgs mechanism
+is defined by the "symmetry breaking" pattern
 $
     "SU"(2)_L times "U"(1)_Y -> "U"(1)_"em".
 $
-
-=== The Higgs Doublet
-
-This is achieved by a doublet of scalars, the Higgs doublet
+The Higgs mechanism is achieved by a doublet of scalars, the Higgs
+doublet
 $
     H = vec(h_u, h_d)
     quad
     vec(delim: #none, -> "up", -> "down").
 $
 
-We assign it a hypercharge $Y(H) = + frac(1, 2)$. This is purely conventional, as other assignments are equivalent up to a redefinition of the hypercharge coupling (except $Y(H) = 0$! Can you see why?).
-
-The $"SU"(2)_L times "U"(1)_Y$ generators on $H$ are
+We assign it a hypercharge $Y(H) = + frac(1, 2)$. This is purely
+conventional, as other assignments are equivalent up to a redefinition
+of the hypercharge coupling (except $Y(H) = 0$). The
+$"SU"(2)_L times "U"(1)_Y$ generators on $H$ are
 $
     tau^a = frac(sigma^a, 2),
     quad
     Y = frac(1, 2) bb(1),
 $
 with couplings $g$ and $g'$, respectively.
-
-=== Potential and Vacuum
+#remark([
+    One should remember the concrete representation of the generators
+    is a properties of the matter field. The gauge field doesn't care
+    about the representation of the matter field, it just transform as
+    gauge field.
+])
 
 We give $H$ a potential
 $
-    V(H) = lambda (abs(H)^2 - frac(mu^2, 2 lambda))^2
-$
-$
+    V(H) = lambda (abs(H)^2 - frac(mu^2, 2 lambda))^2 quad
     => quad abs(⟨ H ⟩) = frac(mu, sqrt(2 lambda)) equiv frac(v, sqrt(2)) != 0.
 $
-
-We can expand the theory around
+This potential gives a SSB and the above "vaccum expectation value"
+motivates a field redefinition expanding around the configuration of:
 $
     ⟨ H ⟩ = vec(0, frac(v, sqrt(2))).
 $
-
-We can see that
+We can see that the gauge group generator act on the "vaccum" as:
 $
-    T_1 ⟨ H ⟩ &= frac(sigma_1, 2) ⟨ H ⟩
-        = frac(1, 2) vec(frac(v, sqrt(2)), 0) != 0, \
-    T_2 ⟨ H ⟩ &= frac(sigma_2, 2) ⟨ H ⟩
-        = -i frac(1, 2) vec(frac(v, sqrt(2)), 0) != 0, \
-    T_3 ⟨ H ⟩ &= frac(sigma_3, 2) ⟨ H ⟩
-        = - frac(1, 2) vec(0, frac(v, sqrt(2))) != 0, \
-    Y ⟨ H ⟩ &= frac(bb(1), 2) ⟨ H ⟩
-        = frac(1, 2) vec(0, frac(v, sqrt(2))) != 0.
+    T_1 ⟨ H ⟩ & = frac(sigma_1, 2) ⟨ H ⟩
+                = frac(1, 2) vec(frac(v, sqrt(2)), 0) != 0, quad
+                T_2 ⟨ H ⟩ = frac(sigma_2, 2) ⟨ H ⟩
+                = -i frac(1, 2) vec(frac(v, sqrt(2)), 0) != 0, \
+    T_3 ⟨ H ⟩ & = frac(sigma_3, 2) ⟨ H ⟩
+                = - frac(1, 2) vec(0, frac(v, sqrt(2))) != 0, quad
+                Y ⟨ H ⟩ = frac(bb(1), 2) ⟨ H ⟩
+                = frac(1, 2) vec(0, frac(v, sqrt(2))) != 0.
 $
 
-So all $T_i, Y$ are broken, but the combination
+So all $T_i, Y$ are broken. This doesn't mean that the full
+$"SU"(2) times "U"(1)$ symmetry is broken, a combined U(1) gauge
+symmetry is preserved, generated by:
 $
     Q equiv T^3 + Y = frac(1, 2) (sigma^3 + bb(1)) = mat(1, 0; 0, 0)
 $
@@ -202,11 +271,14 @@ $
     Q ⟨ H ⟩ = 0.
 $
 
-So $Q$ is unbroken and the corresponding gauge field is massless. The photon!
+So $Q$ is unbroken and the corresponding gauge field is massless,
+which is the photon!
 
-=== Photon and $Z$
+=== Photon and Z Boson
 
-Despite the fact that the unbroken generator is now $T^3 + Y$, we can recycle many results from the $"SU"(2)$ case. This is because $cal(G)_"SM"$ is a direct product $"SU"(2) times "U"(1)$, so
+Despite the fact that the unbroken generator is now $T^3 + Y$, we can
+recycle many results from the $"SU"(2)$ case. This is because
+$cal(G)_"SM"$ is a direct product $"SU"(2) times "U"(1)$, so
 $
     Omega = Omega_2 times Omega_Y,
 $
@@ -214,32 +286,41 @@ where
 $
     Omega_2 = e^(i alpha_a tau^a),
     quad
-    Omega_Y = e^(i alpha_Y frac(1, 2) bb(1)).
+    Omega_Y = e^(i alpha_Y Y).
 $
 
-The gauge fields $W_mu^a$ and $B_mu$ (of $"SU"(2)_L$ and $"U"(1)_Y$, respectively) transform independently as
+The gauge fields $W_mu^a$ and $B_mu$ (of $"SU"(2)_L$ and $"U"(1)_Y$,
+respectively) transform independently under gauge transformation as
 $
     W_mu equiv W_mu^a tau^a
     &-> Omega_2 W_mu Omega_2^(-1) + i Omega_2 partial_mu Omega_2^(-1), \
-    B_mu &-> B_mu + partial_mu alpha_Y.
+    B_mu equiv B_mu Y &-> B_mu + partial_mu alpha_Y.
 $
+#remark([
+    The notation is a bit confusing notation, I just want to emphasize
+    the generator $Y$.
+])
 
 Therefore, a $"U"(1)_"em"$ transformation is
 $
     Omega_Q
-    &= lr(e^(i alpha_a tau^a + i alpha_Y frac(1, 2) bb(1)) |)_(alpha_(1, 2) = 0, thin alpha_3 = alpha_Y = alpha_Q) \
-    &= e^(i alpha_Q frac(1, 2) (sigma^3 + bb(1))) \
-    &= e^(i alpha_Q Q).
+    = lr(e^(i alpha_a tau^a + i alpha_Y frac(1, 2) bb(1)) |)_(alpha_(1, 2) = 0, thin alpha_3 = alpha_Y = alpha_Q)
+    = e^(i alpha_Q frac(1, 2) (sigma^3 + bb(1)))
+    = e^(i alpha_Q Q).
 $
 
-The transformation acts on the $W$'s like in the $"SU"(2)$ case. We can write
+The transformation acts on the $W$'s like in the $"SU"(2)$ Higgs case,
+cause it only act as the rotation generate by the U(1) "unbroken"
+symmetry. We can write
 $
     W_mu = frac(1, 2) mat(
         W_mu^3, sqrt(2) W_mu^+;
         sqrt(2) W_mu^-, -W_mu^3
     ),
 $
-so $W^±$ is a charged field, $W^3$ is neutral, and under $"U"(1)_Q$
+so $W^±$ is a U(1) gauge charged field, $W^3$ is neutral (remember
+what we mean by charged and neutral as noted before), and under
+$"U"(1)_Q$
 $
     W_mu^3 -> W_mu^3 + partial_mu alpha_Q,
 $
@@ -248,41 +329,49 @@ $
     B_mu -> B_mu + partial_mu alpha_Q.
 $
 
-So the linear combination transforming under $"U"(1)_Q$ will be identified with the photon $A_mu$:
+So the linear combination transforming under $"U"(1)_Q$ will be
+identified with the photon $A_mu$:
 $
     A_mu prop W_mu^3 + B_mu,
 $
-while the $W_mu^±$ _and_ the orthogonal combination of $W^3$ and $B_mu$ become massive and are identified with the $W$-bosons and the $Z$-boson,
+while the $W_mu^±$ _and_ the orthogonal combination of $W^3$ and
+$B_mu$ become massive and are identified with the $Z$-boson,
 $
     Z_mu prop W_mu^3 - B_mu.
 $
 
-=== Unitary Gauge
+=== Unitary Gauge and Masses
 
-We can check this by direct calculation. Working in the unitary gauge (U.G.), which in the SM corresponds to the choice
+Above discussion are a bit abstract, but we can just simply perform
+the normal Higgs mechanism calculation to get the masses of $W^±$ and
+$Z$. We normally first do a field redefinition, for example:
+$
+    H = e^(2 i pi^a tau^a \/v) binom(0, (v + h)/sqrt(2))
+$
+Then work in the unitary gauge (U.G.):
 $
     H = vec(h_u, h_d)
     limits(-->)^"U.G."
     vec(0, frac(v + h(x), sqrt(2)))
 $
-with $h$ real.
-
-Out of the 4 real degrees of freedom of $H$, 3 are set to zero in U.G., and reappear as the longitudinal polarizations of $W^±, Z$. The fourth, $h$, is the physical Higgs boson.
+with $h$ real. All the $pi^a$ are "eaten" by the gauge bosons in the
+Unitary Gauge and we have a mass term for the gauge bosons. Out of the
+4 real degrees of freedom of $H$, 3 are set to zero in U.G., and
+reappear as the longitudinal polarizations of $W^±, Z$. The fourth,
+$h$, is the physical Higgs boson.
 
 The covariant derivative in U.G. is
 $
-    D_mu H
-    &= partial_mu H - i (W_mu + frac(1, 2) bb(1) B_mu) H \
-    &= vec(0, frac(partial_mu h, sqrt(2)))
-        - i frac(v + h, 2 sqrt(2))
-        vec(sqrt(2) W_mu^+, underbrace(B_mu - W_mu^3, prop Z_mu)).
+    D_mu H = partial_mu H - i (W_mu + frac(1, 2) bb(1) B_mu) H
+    = vec(0, frac(partial_mu h, sqrt(2)))
+    - i frac(v + h, 2 sqrt(2))
+    vec(sqrt(2) W_mu^+, underbrace(B_mu - W_mu^3, prop Z_mu)).
 $
 
 By taking $abs(D_mu H)^2$ we get a mass for $W$ and $Z$.
 
-== Gauge Boson Masses and Mixing
+== Gauge Bosons in SM
 
-=== Canonical Normalization
 
 Before computing the masses, recall that the gauge Lagrangian is
 $
@@ -291,7 +380,8 @@ $
     - frac(1, 4 g'^2) B_(mu nu) B^(mu nu).
 $
 
-Notice that the entire bosonic sector of the SM is controlled by 4 parameters:
+Notice that the entire bosonic sector of the SM is controlled by 4
+parameters:
 $
     g, g', mu, lambda
     quad "or" quad
@@ -305,16 +395,32 @@ $
     B_mu -> g' B_mu.
 $
 
-This makes all couplings reappear in the interactions.
+This makes all couplings reappear in the interactions. And the W and B
+on the right is the canonical gauge field.
 
 === The Weinberg Angle
 
-We can determine the normalization of $Z_mu$ and $A_mu$ by requiring that their canonical term is properly normalized. Then
+We can determine the normalization of the canonical $Z_mu$ and $A_mu$
+by requiring that their resulting kinetic term is properly normalized
+($-1/4 F^2$).
+
+#remark([
+    Here we redefine the $Z_mu$ and $A_mu$ gauge fields in terms of
+    the canonical gauge fields. We can see that we need a $g$ and $g'$
+    in front of $W^3$ and $B_mu$. This is due to the gauge
+    transformation of canonical gauge fields, which is
+    $W^3 -> W^3 + 1/g partial_mu alpha$ and
+    $B_mu -> B_mu + 1/g' partial_mu alpha$.
+
+    And we have a global c factor to make sure the kinetic term is
+    properly normalized, which is the canonical kinetic term.
+])
+
+Then the result is:
 $
-    Z_mu
-    &= c (g underbrace(W_mu^3, "can.") - g' underbrace(B_mu, "can.")) \
-    &= frac(1, sqrt(g^2 + g'^2)) (g W_mu^3 - g' B_mu) \
-    &equiv cos theta_W W_mu^3 - sin theta_W B_mu,
+    Z_mu & = c (g underbrace(W_mu^3, "can.") - g' underbrace(B_mu, "can."))
+           = frac(1, sqrt(g^2 + g'^2)) (g W_mu^3 - g' B_mu) \
+         & equiv cos theta_W W_mu^3 - sin theta_W B_mu,
 $
 with
 $
@@ -322,16 +428,16 @@ $
     quad
     cos theta_W equiv c_W = frac(g, sqrt(g^2 + g'^2)),
 $
-where $theta_W$ is the Weinberg angle.
-
-The orthogonal combination is the photon field
+where $theta_W$ is the Weinberg angle. The orthogonal combination is
+the photon field
 $
     A_mu = c_W B_mu + s_W W_mu^3.
 $
 
 === The Electric Charge
 
-We can relate the $"U"(1)_Q$ coupling to $g$ and $g'$! With canonical normalization, we have
+We can relate the $"U"(1)_Q$ coupling to $g$ and $g'$! With canonical
+normalization, we have
 $
     A_mu -> A_mu + frac(1, e) partial_mu alpha
 $
@@ -360,17 +466,19 @@ $
     e = frac(g g', sqrt(g^2 + g'^2)).
 $
 
-The electric charge was known much before the SM, so this combination of parameters is the first one being measured. The measurement of the 4 parameters chronologically was
+The electric charge was known much before the SM, so this combination
+of parameters is the first one being measured. The measurement of the
+4 parameters chronologically was
 $
-    e &<-> "QED", \
-    v &<-> "Weak decays", \
-    s_W &<-> nu"-"e" scattering and "Z"-pole", \
-    lambda &<-> "Higgs mass".
+         e & <-> "QED", \
+         v & <-> "Weak decays", \
+       s_W & <-> nu"-"e" scattering and "Z"-pole", \
+    lambda & <-> "Higgs mass".
 $
 
 === $W$ and $Z$ Masses
 
-With properly normalized fields, the Higgs kinetic term is
+With canonically normalized fields, the Higgs kinetic term is
 $
     D_mu H
     = vec(0, frac(partial_mu h, sqrt(2)))
@@ -385,25 +493,44 @@ $
 $
 from which we read
 $
-    m_W &= frac(1, 2) g v, \
-    m_Z &= frac(1, 2) sqrt(g^2 + g'^2) v
-        = frac(1, 2) g v frac(1, c_W)
-        = frac(m_W, c_W).
-$
+    m_W & = frac(1, 2) g v, \
+    m_Z & = frac(1, 2) sqrt(g^2 + g'^2) v
+          = frac(1, 2) g v frac(1, c_W)
+          = frac(m_W, c_W).
+$<eq-gvm>
 
 Notice the important relation
 $
     rho = frac(m_W^2, m_Z^2 c_W^2) = 1,
 $
-which holds at tree level in the SM.
+which holds at tree level in the SM. This relation is a very important
+relation, that holds in the SM, but not necessarily if EWSB is driven
+by a sector more complex than a Higgs doublet. And it can be
+experimentally tested by measuring three parameters.
 
-This relation is a very important relation, that holds in the SM, but not necessarily if EWSB is driven by a sector more complex than a Higgs doublet. We shall come back to this point.
+=== Interactions
 
-== Interactions
 
-=== Higgs--Vector Interactions
+- Higgs--Vector Interactions
 
-From $(v + h)^2 = v^2 + 2 v h + h^2$ we also get interactions among the Higgs and vectors:
+From $(v + h)^2 = v^2 + 2 v h + h^2$ we also get interactions among
+the Higgs and vectors. The covariant derivative gives out the terms
+as:
+
+$
+    abs(D_mu H)^2 & = frac(1, 2) (partial h)^2
+                    + (1 + frac(h, v))^2
+                    (m_W^2 W_mu^+ W^(- mu) + frac(1, 2) m_Z^2 Z_mu Z^mu) \
+                  & = frac(1, 2) (partial h)^2
+                    + m_W^2 W_mu^+ W^(- mu) + frac(1, 2) m_Z^2 Z_mu Z^mu \
+                  & quad + frac(2 m_W^2, v) h W_mu^+ W^(- mu)
+                    + frac(m_Z^2, v) h Z_mu Z^mu \
+                  & quad + frac(m_W^2, v^2) h^2 W_mu^+ W^(- mu)
+                    + frac(m_Z^2, 2 v^2) h^2 Z_mu Z^mu.
+$
+We can directly read off the interaction vertices (remember that 2 may
+come when two identical particles are involved, e.g. $h h Z Z$ vertex,
+and the relation between the parameters is given by @eq-gvm):
 $
     h W_mu^+ W_nu^- &: quad frac(i, 2) g^2 v eta_(mu nu) = 2 i frac(m_W^2, v) eta_(mu nu), \
     h Z_mu Z_nu &: quad 2 i frac(m_Z^2, v) eta_(mu nu), \
@@ -411,7 +538,7 @@ $
     h h Z_mu Z_nu &: quad frac(i, 2) frac(g^2, c_W^2) eta_(mu nu).
 $
 
-=== Higgs Self-Interactions
+- Higgs Self-Interactions
 
 From the Higgs potential we get Higgs self-interactions:
 $
@@ -423,54 +550,60 @@ $
     => quad m_H = sqrt(2 lambda) v = sqrt(2) mu.
 $
 
-And Higgs self-interactions
+And Higgs self-interactions, remember the $3!, 4!$ factor from
+exchanging identical particles:
 $
     h h h : quad -6 i lambda v,
     wide
     h h h h : quad -6 i lambda.
 $
 
-=== Gauge Self-Interactions
+- Gauge Self-Interactions
 
-Finally, the gauge self-interactions can be obtained from the $"SU"(2)$ discussion, as the $B_mu$ field is abelian. By inverting the $Z_mu$, $A_mu$ relations,
+Finally, the gauge self-interactions can be obtained from the
+$"SU"(2)$ discussion, as the $B_mu$ field is abelian, the only self
+interaction is in the non-abelian gauge theories. By inverting the
+$Z_mu$, $A_mu$ relations,
 $
-    W^3 &= c_W Z + s_W A, \
-    B &= c_W A - s_W Z.
+    W^3 & = c_W Z + s_W A, \
+      B & = c_W A - s_W Z.
 $
 
 So the $"SU"(2)$ vertices become interactions for $Z_mu$ and $A_mu$:
 $
     W^3 W^+ W^- quad -> quad
-    Z W^+ W^- &: quad -i g c_W [(k_+ - k_-)^rho eta^(mu nu) + dots.h], \
-    A W^+ W^- &: quad -i g s_W [dots.h].
+    Z W^+ W^- & : quad -i g c_W [(k_+ - k_-)^rho eta^(mu nu) + dots.h], \
+    A W^+ W^- & : quad -i g s_W [dots.h].
 $
 
-Notice that $g s_W = e$, the electric charge. So the photon coupling strength is fixed by the e.m. charge of the $W^±$ bosons.
+Notice that $g s_W = e$, the electric charge. So the photon coupling
+strength to the W bosons is fixed by the e.m. charge of the $W^±$
+bosons.
 
 Similarly,
 $
     W^3 W^3 W^+ W^- quad -> quad
-    Z Z W^+ W^- &∼ g^2 c_W^2, \
-    A A W^+ W^- &∼ g^2 s_W^2, \
-    Z A W^+ W^- &∼ g^2 s_W c_W.
+    Z Z W^+ W^- & ∼ g^2 c_W^2, \
+    A A W^+ W^- & ∼ g^2 s_W^2, \
+    Z A W^+ W^- & ∼ g^2 s_W c_W.
 $
 
-== Summary
+=== Experimental Summary
 
 As a summary, at tree level we have
 $
-    m_W &= frac(1, 2) g v = c_W m_Z, \
-    m_H &= sqrt(2 lambda) v, \
-    s_W &= frac(g', sqrt(g^2 + g'^2));
-        quad
-        e = frac(g g', sqrt(g^2 + g'^2)) = g s_W = g' c_W.
+    m_W & = frac(1, 2) g v = c_W m_Z, \
+    m_H & = sqrt(2 lambda) v, \
+    s_W & = frac(g', sqrt(g^2 + g'^2));
+          quad
+          e = frac(g g', sqrt(g^2 + g'^2)) = g s_W = g' c_W.
 $
 
 Experimentally
 $
-    m_W &≃ 80 thin "GeV" & quad s_W^2 &≃ 0.23 \
-    m_Z &≃ 91 thin "GeV" & quad g &≃ 0.65 \
-    m_H &≃ 125 thin "GeV" & quad g' &≃ 0.35 \
-    v &≃ 246 thin "GeV" & quad lambda &≃ 0.13 \
-    & & quad mu &≃ 88 thin "GeV"
+    m_W & ≃ 80 thin "GeV"  &  quad s_W^2 & ≃ 0.23 \
+    m_Z & ≃ 91 thin "GeV"  &      quad g & ≃ 0.65 \
+    m_H & ≃ 125 thin "GeV" &     quad g' & ≃ 0.35 \
+      v & ≃ 246 thin "GeV" & quad lambda & ≃ 0.13 \
+        &                  &     quad mu & ≃ 88 thin "GeV"
 $
