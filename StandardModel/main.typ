@@ -42,6 +42,9 @@
 #pagebreak()
 #include "doc/sec12.typ"
 
+#pagebreak()
+#include "doc/sec13.typ"
+
 
 #pagebreak()
 #bibliography("references.bib")

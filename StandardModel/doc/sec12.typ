@@ -343,6 +343,8 @@ In complicated theories, this counting may allow us to understand
 which operators are relevant for weakly ($g_* << 1$) and strongly
 ($g_* gt.tilde 1$) coupled theories.
 
+
+
 == The Standard Model as an EFT
 
 === Neutrino Masses
