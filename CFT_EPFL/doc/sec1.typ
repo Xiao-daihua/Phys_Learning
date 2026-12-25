@@ -152,7 +152,9 @@ term grows for $d < 4$ and shrinks for $d > 4$, and the $C$ term
 shrinks for all $d > 0$. Thus we call:
 
 - Relevant operators: $m^2$ and $lambda$ for $d < 4$.
+
 - Irrelevant operators: $C$ and $lambda$ for $d > 4$.
+
 - Marginal operators: $lambda$ for $d = 4$. In fact this need detailed
     analysis, in dim reg we in fact work in $d = 4 - epsilon$ and we
     find that $lambda$ is marginally relevant for $epsilon > 0$.

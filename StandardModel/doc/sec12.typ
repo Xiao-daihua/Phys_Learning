@@ -4,8 +4,6 @@
 
 // - Tim Cohen's lectures on EFT (1903.03622), Ch. 1, 2, 3.
 
-We are familiar with the idea that one does not need to know the
-detailed microscopic properties of a system to describe it.
 // for instance we can consider the proton to be point-like in the
 // hydrogen atom. In this case, $r_B tilde 10^(-10) "m"$, while
 // $r_p tilde 10^(-15) "m"$, so there is a ratio of scales
@@ -15,6 +13,9 @@ detailed microscopic properties of a system to describe it.
 // masses are $lt.tilde "GeV"$, while the decays are mediated via EW
 // interactions, with characteristic scale $tilde 100 "GeV"$, so
 // $m_pi^2 \/ m_W^2 << 1$.
+
+We are familiar with the idea that one does not need to know the
+detailed microscopic properties of a system to describe it.
 An Effective Field Theory is a description of a system where these
 type of approximations are systematically used and organized.
 
@@ -32,7 +33,38 @@ The names refer to the fact that we will be interested in the low
 energy, and the typical strength of each operator is controlled by
 their mass dimension.
 
-== EFT of Two Real Scalar Fields
+In the theory of EFT, we consider an operator that have term:
+$
+    cal(L) supset lambda integral d^d x cal(O)
+$
+If the operator $cal(O)$ have mass dimension $delta$, then the coupling $lambda$ have mass dimension $d-delta$. We define the coupling to have:
+$
+  lambda tilde.op c / Lambda^(delta - d)
+$
+#remark([
+    The scale $Lambda$ is an intrinsic scale of the coupling, this is a data of the theory and will not depend on the process. Please don't be confused with the energy scale of the process $E, mu$.
+])
+
+Then consider a process with energy $E$, then the contribution of this operator in this process can be estimated. Casue the only energy scale that can appear in the operator's $cal(O)$ is the energy scale $E$. Then the total contribution of this term is:
+$
+    lambda integral d^d x cal(O)  tilde.op c (E / Lambda)^(delta - d)
+$
+We can then see that this contribution:
+
+- For relevant operator, $delta - d < 0$, then the contribution is enhanced at low energy, $E << Lambda$.
+
+- For irrelevant operator, $delta - d > 0$, then the contribution is suppressed at low energy, $E << Lambda$.
+
+
+- For marginal operator, $delta - d = 0$, then the contribution is independent of energy scale. But in fact we need more delicate considerations.
+
+#remark([
+    One may confused with the runing of coupling in RG. The above introduction is view from Polchinski's point of view. The coupling $lambda$ is a data of the theory, and it will not change with the energy scale. This lecture will follow this idea. 
+    
+    In the idea of Wilsonian RG flow, we consider an effective theory of the low energy process. And it turns out to describe a low energy process, the coupling should flow and relevant operator will be enhanced and irrelevant operator will be suppressed. This is consistent with the above discussion. And we commenly use the RG to describe the flow of the coupling. 
+])
+
+== General Idea of EFT
 
 Take real fields $phi$ & $eta$, with $m_phi << m_eta$. Assume a
 $ZZ_2$: $phi -> - phi$, $eta -> eta$. Then the most general Lagrangian
@@ -302,16 +334,20 @@ by symmetries. Higher dimensional operators will be naturally
 suppressed if the scale that generates it is sufficiently high with
 respect to the experimental energies.
 
-#remark([
-    Notice here we don't need the theory to be renormalizable.
-])
+// #remark([
+//     Notice here we don't need the theory to be renormalizable. We just write down all operators allowed by symmetries. And then we keep track of the mass dimension to learn which operators are more dominant at low energies.
+// ])
 
-=== Masses, Scales and Couplings
+=== Coupling Dimensions
 
-So far we only kept track of mass dimensions. This obscures an
-important aspect of power counting. Let's recover momentarily the $ħ$
-dimensions.
+So far we only kept track of mass dimensions and only keep the terms that relevant at low energies due to mass dimension counting.
+ This obscures an important aspect of power counting. Cause every term have a coefficient that behaves like:
+ $
+    lambda_(cal(O)) tilde.op c/Lambda^(dim(cal(O)) - d)
+ $
+The mass dimensional counting only keep track how the $Lambda$ surpress the coupling. But the coupling $c$ also suppress or make relevant the operator. To keep track of this, we need to consider the "coupling dimensions".
 
+ Techinically, to do this let's recover momentarily the $ħ$ dimensions.
 The action $S$ has units of $ħ$, as it appears as $e^(frac(i, ħ) S)$
 in the path integral. So the Lagrangian has dim
 $
@@ -320,28 +356,42 @@ $
 So the canonically normalized bosonic & fermionic fields have
 dimension
 $
-    [phi] = [ħ]^(1 \/ 2) \/ L, quad [psi] = [ħ]^(1 \/ 2) \/ L^(3 \/ 2).
+    [phi] = [ħ]^(1 \/ 2) \/ L, quad [psi] = [ħ]^(1 \/ 2) \/ L^(3 \/ 2), quad
+    [A_mu] = [ħ]^(1 \/ 2) \/ L, quad [F_(mu nu)] = [ħ]^(1 \/ 2) \/ L^2.
 $
-Mass dimensions correspond to powers of $L^(-1)$. Instead, the
-"coupling dimensions" are given by the powers of $[ħ]^(- 1 \/ 2)$ of a
-given parameter. For instance,
+ Conventionally, we define the
+*coupling dimensions* are given by the powers of $[ħ]^(- 1 \/ 2)$ of a given parameter. For instance,
+
 - $lambda phi^4 -> lambda$ is dimensionless in mass, but has
-    dimensions of coupling squared,
-- or, $e overline(psi) cancel(A) psi -> e$ has dim. of coupling.
+    dimensions of coupling squared, $ħ^(-1)$.
+    
+- $e overline(psi) cancel(A) psi -> e$ has 1 dimension of coupling.
 
-The 2-to-2 amplitude has dimensions of coupling squared, and that is
-why it is proportional to $prop e^2$ & to $prop lambda$. At loop
-level, extra powers of $ħ$ lead to extra couplings.
+- The 2-to-2 amplitude has dimensions of coupling squared (for example, one can see from tree level $phi^4$ theory $i cal(M) = -i lambda$), and that is why it is proportional to $prop e^2$ & to $prop lambda$. 
+// At loop level, extra powers of $ħ$ lead to extra couplings.
 
-This leads to an automatic power counting of the generated operators.
+It might be confusing at this point why we do this counting and how this relate to the initial idea of controling the number $c$ in the coupling of the operator. The answer is that this extra *coupling dimension* control the size of the coupling $c$. 
+
+If we assume that the theory have many mass dimensionless couplings $g, e,...$ but the number of these couplings are quite the same, and we know that they have the same coupling dimension, say $1$. Then if we have a coupling $lambda_O tilde.op c/Lambda^n$ and $c$ have coupling dimension $m$, then we know that $c$ is approximately the number $g^m$.
+
+Why use plank constant? this is due to an observation that coupling is very related to the plank constant. To make the action to have certain dimension (not just mass dimension), the mass dimensionless coupling must have certain power of plank constant. 
+
+// every coupling constant have an extra *coupling dimension* that can be related using $planck$. So if we control the coupling dimension, and we assume that in the theory we may have many coupling constants $e, lambda$, but they have similar quantities (not one being much larger than the others), then we control how large $c$ would be.
+
+// This leads to an automatic power counting of the generated operators (operators in the effective lagrangian).
+
+
+Now let's rewrite a possible effective lagrangian as following.
 Take $m_*$ to be the only UV scale, and $g_*$ to be the only UV
-coupling. Then, the generated Lagrangian takes the form
+coupling. Then, the generated Lagrangia (effective lagrangian in the EFT) takes the form:
 $
     cal(L)_"EFT" = frac(m_*^4, g_*^2) cal(L)_"tree" [frac(partial, m_*), frac(g_* phi, m_*)].
 $
+Where we build operators out of dimensionaless combinations of the couplings and the mass. 
+
 In complicated theories, this counting may allow us to understand
 which operators are relevant for weakly ($g_* << 1$) and strongly
-($g_* gt.tilde 1$) coupled theories.
+($g_* gt.tilde 1$) coupled theories. This help us to more delicately understand which operator is more relevant than the other, and which operator is more suppressed than the other.
 
 
 
@@ -349,8 +399,8 @@ which operators are relevant for weakly ($g_* << 1$) and strongly
 
 === Neutrino Masses
 
-Now we understand why we've been ignoring operators of dim $> 4$. The
-SM is the low energy description, valid for energies $<< m_*$, with
+// Now we understand why we've been ignoring operators of dim $> 4$. 
+The SM is the low energy description, valid for energies $<< m_*$, with
 $m_*$ being the characteristic scale of the (unknown) dynamics out of
 which the SM emerges. Therefore operators of dim $lt.eq 4$ dominate
 the low energy description. Considering higher dimensional operators
@@ -363,17 +413,17 @@ $
     cal(L)_5 = frac(c_5, Lambda) (H overline(ell)_L^c) (H ell_L).
 $
 Note that each term $H ell_L$ & $H overline(ell)_L^c$ is a singlet
-under the SM group. After EWSB, one gets
+under the SM gauge group. After EWSB, one gets
 $
     cal(L)_5 = frac(1, 2) frac(c_5, Lambda) v^2 overline(nu)_L^c nu_L,
 $
 so it is a mass term for the neutrino! The Majorana mass term that we
 had to neglect last lecture, now it is generated by a dim 5 operator
-after the Higgs takes a vev.
+after the Higgs takes a vacuum expectation value.
 
 So the mechanism to generate $nu$ masses is similar to the other
 fermions, but with the crucial difference that it originates from a
-dim 5 op. Given that
+dim 5 operator. Given that
 $
     m_nu tilde frac(c_5 v, Lambda) v,
 $
@@ -382,8 +432,11 @@ $c_5 tilde 1$ one gets
 $
     Lambda tilde 10^2 "GeV" frac(10^2, 0.1 dot 10^(-9)) tilde 10^14 "GeV".
 $
-The origin of the smallness of $nu$ masses is understood: they are
-associated with an irrelevant operator generated at a very high scale.
+So we find that the typical scale of the dynamics that generates neutrino masses is very high.
+
+
+// So the origin of the smallness of $nu$ masses is understood: they are
+// associated with an irrelevant operator generated at a very high scale.
 
 === Accidental Symmetries
 
@@ -406,8 +459,7 @@ $
     cal(L)_(cancel(B)) supset frac(c, Lambda^2) overline(d)_R^c u_R overline(q)_L^c ell_L,
 $
 which leads to proton decay.
-
-So operators that are "irrelevant" in the RG sense may become very
+Operators that are "irrelevant" in the RG sense may become quite
 relevant, in the phenomenological sense, if they are the first ones
 breaking a global symmetry.
 
