@@ -482,6 +482,16 @@ $J^mu (x) = e^(i P dot x) J^mu (0) e^(-i P dot x)$, and then using the
 fact that $P^mu |eta(p)⟩ = p^mu |eta(p)⟩$.) We now see the Goldstone
 boson mode in a concrete example.
 
+=== Spin-0 Real Scalar
+
+In fact the full Goldstone theorem shall state that the Goldstone boson should be a *Real Spin-0 Massless* particle. The argument is that we consider SSB of internal symmetries, so the order parameter should not have extra charge of spacetime symmetry, or it would lead to breaking of the spacetime symmetry.
+
+So the order parameter $cal(O)$ should be a scalar in spacetime symmetry. Therefore, in SSB the order parameter interpolate the vacuuma and the goldstone boson:
+$
+    chevron.l 0|cal(O)|pi(p)chevron.r != 0.
+$
+So this need the goldstone boson to be a spin-0 particle. The masslessness is already shown above.
+
 
 // For example, inserting these matrix elements into the equal-time
 // commutator gives

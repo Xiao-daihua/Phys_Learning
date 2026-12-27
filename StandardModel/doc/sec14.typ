@@ -2,14 +2,23 @@
 
 = Meson Mixing
 
-- Donoghue, Golowich, Holstein IX.
+// - Donoghue, Golowich, Holstein IX.
 
-QED & QCD conserve the individual quark numbers, in particular, strangeness:
+QED & QCD conserve the individual quark numbers, in particular, strangeness, which we define as:
+$
+    S = - (N_s - N_overline(s))
+$
+where $N_s$ and $N_overline(s)$ are the number of strange and anti-strange quarks, respectively.
+Now we focus on the Kaons, there are 4 of them:
 $
     K^+ = u overline(s), quad K^0 = d overline(s), quad
     K^- = overline(u) s, quad overline(K)^0 = overline(d) s.
 $
-Therefore $K^0$, $overline(K)^0$ are stable, and fundamentally distinct due to different flavour components. However, charged currents change strangeness by 1 unit, at a cost of $G_F$. This generates kaon decay, e.g. the semileptonic $K^0 -> pi^- ell^+ nu$ (the $overline(s)$ turns into $overline(u)$ emitting $ell^+ nu$), and $K^0 -> pi^0 pi^0$, $overline(K)^0 -> pi^0 pi^0$ (the $W$ emitted by the strange quark produces a $u overline(u)$ pair).
+In QCD and QED, the strangeness is conserved, so if they want to decay to pions, they need to change the strangeness by 1 unit. This is forbidden in QCD and QED, so the only way to decay is through weak interactions.
+
+// Therefore $K^0$, $overline(K)^0$ are stable, and fundamentally distinct due to different flavour components. 
+
+However, charged currents change strangeness by 1 unit, at a cost of $G_F$. This generates kaon decay, e.g. the semileptonic $K^0 -> pi^- ell^+ nu$ (the $overline(s)$ turns into $overline(u)$ emitting $ell^+ nu$), and $K^0 -> pi^0 pi^0$, $overline(K)^0 -> pi^0 pi^0$ (the $W$ emitted by the strange quark produces a $u overline(d)$ pair).
 
 == Neutral Kaon Mixing
 
