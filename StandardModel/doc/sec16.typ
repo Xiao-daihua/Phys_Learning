@@ -15,14 +15,16 @@ $
     frac(i, k^2 - m_Z^2) (-eta_(mu nu) + frac(k_mu k_nu, m_Z^2))
 $
 diverges for $k^2 = m_Z^2$. Then, the amplitude of $e^+ e^- -> Z -> mu^+ mu^-$ ($s$-channel $Z$ exchange) seems to diverge at $(p_(e^-) + p_(e^+))^2 = m_Z^2$.
+#align(center, image("/assets/image-10.png", width: 30%))
 
 == Unstable Particles and Resummation
 
-=== Divergence and Instability
+// === Divergence and Instability
 
 The solution is that the "true" $Z$ boson propagator is not the one above.
 
 Consider a generic process in a theory with a scalar $phi$ of mass $m$ and fermions $psi$ with mass $mu$, and Yukawa coupling $overline(psi) psi phi$: a process producing $psi (p_1) psi (p_2)$ through an intermediate $phi$ has a divergence at $(p_1 + p_2)^2 = m^2$.
+#align(center, image("/assets/image-11.png", width: 70%))
 
 Notice that this is only possible if $m > 2 mu$:
 $
@@ -39,18 +41,24 @@ $
 $
     => (p_1 + p_2)^2 >= 4 mu^2 + 2 (abs(arrow(p)_1) abs(arrow(p)_2) - abs(arrow(p)_1) abs(arrow(p)_2) cos theta) >= 4 mu^2.
 $
-So the divergence appears if and only if the particle can decay, i.e. is unstable. The solution is also related to this.
+So the divergence appears if and only if the particle can decay, i.e. is unstable. This is because the mass of boson are largen than that of 2 fermions. So with the Yukawa coupling, the boson can decay into 2 fermions.
+ The solution of divergence is also related to this.
 
-=== Resummation of the Two-Point Function
+=== Resummation of the Boson Propagator
 
-We need to remember to add the radiative corrections: the $phi$ line in the process above receives any number of self-energy insertions, (tree) + (one insertion) + (two insertions) + $dots$ .
+For the boson propagator in the diagram,
+we need to remember to add the radiative corrections: the $phi$ line in the process above receives any number of self-energy insertions, (tree) + (one insertion) + (two insertions) + $dots$ .
 
-The all-order two-point function is
+#align(center, image("/assets/image-12.png",width: 80%))
+
+The all-order boson propagator is given by:
 $
-    "(full propagator)"
+    "(full boson propagator)"
     = frac(i, A) + frac(i, A) (-i B) frac(i, A) + frac(i, A) (-i B) frac(i, A) (-i B) frac(i, A) + dots,
 $
-where $A = k^2 - m^2$ and $-i B$ is the sum of the self-energy diagrams (one-loop bubble, two-loop diagrams, $dots$). Summing the full series,
+where $A = k^2 - m^2$ and $-i B$ is the sum of the self-energy diagrams (one-loop bubble, two-loop diagrams, $dots$).
+#align(center, image("/assets/image-13.png", width: 70%))
+ Summing the full series,
 $
     "(full propagator)" = frac(i, A) sum_(n = 0)^infinity (B dot frac(1, A))^n = frac(i, A - B),
 $
@@ -62,9 +70,11 @@ $
 $
 So, no matter how small the loop correction $B$ is, at $k^2 = m^2$ the "tree"-level term vanishes and $B$ dominates.
 
-=== Optical Theorem
+=== Optical Theorem and Imaginary Pole
 
-Notice that this is a solution of our problems only if $B$ has an imaginary part.
+// Notice that this is a solution of our problems only if $B$ has an imaginary part. If $B$ is real, the singularity is still on the real axis and the divergence remains. So we need to show that $B$ has an imaginary part. We can do this by using the optical theorem.
+
+Notice that this is a solution of our problems only if $B$ has an imaginary part. If $B$ is real, it only shifts the pole to $k^2 = m^2 + B$, which is still on the real axis, so the divergence remains. We therefore need to show that $B$ has an imaginary part. We can do this by using the optical theorem, which relates $op("Im") B$ to the decay width of $phi$.
 
 We can use the optical theorem. The $S$-matrix is unitary,
 $
@@ -95,14 +105,14 @@ $
 $
 where $I$ denotes any intermediate state.
 
-=== Imaginary Part and the Decay Width
+// === Imaginary Part and the Decay Width
 
 Now consider two particles $alpha, overline(alpha)$ and $beta, overline(beta)$, with coupling $epsilon$ to $phi$. We apply the optical theorem to $alpha overline(alpha) -> beta overline(beta)$ scattering. The amplitude is just $s$-channel $phi$ exchange,
 $
     i cal(A) (alpha overline(alpha) -> beta overline(beta))
     = i (i epsilon)^2 frac(1, k^2 - m^2 - op("Re") B - i op("Im") B) + cal(O) (epsilon^4),
 $
-and the inclusive amplitude ($phi$ exchange followed by $phi -> I$) is
+and the inclusive amplitude ($phi$ exchange followed by $phi -> I$) is (Notice that lowest level of epsilon we only have this possible process, and here we only match at the lowest order of epsilon, so we can ignore the higher order of epsilon):
 $
     i cal(A) (alpha overline(alpha) -> I) = i cal(A) (beta overline(beta) -> I)
     = i (i epsilon) frac(1, k^2 - m^2 - B) dot cal(A) (phi -> I).
@@ -117,16 +127,22 @@ $
 $
 So the imaginary part of $B$ is nonzero, strictly negative, and indeed related to the decay width. Then, the singularity is moved away from the real axis and never reached for physical energies.
 
-Notice that $Gamma$ contains information of all particles coupling to the resonance. Therefore, it is possible to infer couplings even if some states are not measured.
+Notice that $Gamma$ contains information of all particles coupling to the resonance. Therefore, it is possible to measure the cross section of the process of fermion scattering at Z pole and get the total decay width of the boson, even if we don't have full knowledge of all the decay channels.
 
-== $e^+ e^- -> mu^+ mu^-$
+// Therefore, it is possible to infer couplings even if some states are not measured.
 
-=== Amplitude
+== $e^+ e^- -> mu^+ mu^-$ Scattering
 
-The amplitude is given by
+// === Amplitude
+Now we can consider the physical phenomenon of $e^+ e^- -> mu^+ mu^-$.
+The amplitude is given by:
 $
     i cal(A) = i cal(A)_gamma + i cal(A)_Z,
 $
+#align(center, image("/assets/image-14.png", width: 70%))
+With the photon or the Z boson as the intermediate state.
+
+
 the sum of $s$-channel photon exchange and $s$-channel $Z$ exchange, with vertices
 $
     overline(ell) ell A_mu : quad -i e gamma^mu, quad quad
@@ -137,10 +153,14 @@ $
     Z : quad &frac(i, p^2 - m_Z^2 + i m_Z Gamma_Z) (-eta_(mu nu) + frac(p_mu p_nu, m_Z^2)), \
     gamma : quad &-frac(i, p^2 + i epsilon) eta_(mu nu).
 $
+For the Z boson propagator, we have resummed the diagrams and include a finite width $Gamma_Z$ in the denominator.
 
-=== Differential Cross Section
 
-We compute the cross section as a function of the scattering angle $theta$ (the angle between the incoming $e^-$ and the outgoing $mu^-$), $frac(d sigma, d cos theta)$. Neglecting lepton masses, the result is
+// === Differential Cross Section
+
+We compute the cross section as a function of the scattering angle $theta$ (the angle between the incoming $e^-$ and the outgoing $mu^-$), $frac(d sigma, d cos theta)$.
+#align(center, image("/assets/image-15.png", width: 40%))
+ Neglecting lepton masses, the result is
 $
     frac(d sigma, d cos theta) = frac(pi alpha_"em"^2, 2 s) [A (1 + cos^2 theta) + B cos theta],
 $
@@ -154,15 +174,20 @@ $
     frac(G_F m_Z^2, m_Z^2 - s - i m_Z Gamma_Z) equiv G_F K(s) = frac(g^2, 4 sqrt(2) c_W^2) frac(1, m_Z^2 - s - i m_Z Gamma_Z).
 $
 
-=== Parity Violation
+// === Parity Violation
 
-In QED, $A = 1$, $B = 0$. This is because QED preserves parity, and the P-odd term $cos theta$ vanishes. Under P, the $mu^-$ momentum changes sign, so $theta -> pi - theta$ and $cos theta -> -cos theta$.
+In QED, $A = 1$, $B = 0$. This is because QED always couple to the vector current and the left handed and right handed fermions have the same coupling. But not the weak interaction. 
 
-Weak interactions break parity, and this affects the differential distribution. (Figure: Phys. Rev. Lett. 51 (1983) 1941, showing $s frac(d sigma, d cos theta)$ for $e^+ e^- -> mu^+ mu^-$ and $e^+ e^- -> tau^+ tau^-$ at $sqrt(s) = 29 thin "GeV"$, and the ratio of the measured $e^+ e^- -> mu^+ mu^-$ distribution to the QED prediction.)
+// , and the P-odd term $cos theta$ vanishes. 
+// Due to the parity symmetry, 
 
-=== Total Cross Section and Forward–Backward Asymmetry
+// Under P, the $mu^-$ momentum changes sign, so $theta -> pi - theta$ and $cos theta -> -cos theta$.
 
-Instead of using "$A$" and "$B$", we can define two observables: the total cross section and the forward–backward asymmetry. Namely,
+// Weak interactions break parity, and this affects the differential distribution. (Figure: Phys. Rev. Lett. 51 (1983) 1941, showing $s frac(d sigma, d cos theta)$ for $e^+ e^- -> mu^+ mu^-$ and $e^+ e^- -> tau^+ tau^-$ at $sqrt(s) = 29 thin "GeV"$, and the ratio of the measured $e^+ e^- -> mu^+ mu^-$ distribution to the QED prediction.)
+
+// === Total Cross Section and Forward–Backward Asymmetry
+
+Instead of using "$A$" and "$B$", we can define two observables: the total cross section and the *forward–backward asymmetry*. Namely,
 $
     sigma_F &= integral_0^1 d cos theta frac(d sigma, d cos theta) = frac(pi alpha^2, 2 s) (frac(4, 3) A + frac(1, 2) B), \
     sigma_B &= integral_(-1)^0 d cos theta frac(d sigma, d cos theta) = frac(pi alpha^2, 2 s) (frac(4, 3) A - frac(1, 2) B),
@@ -179,7 +204,11 @@ $
     A &= 1 - frac(8 sqrt(2), e^2) g_V^2 G_F s + dots, \
     B &= -frac(16 sqrt(2), e^2) g_A^2 G_F s + dots.
 $
-From $e^+ e^- -> mu^+ mu^-$ it was possible to complete the phenomenological study of $g_V^ell, g_A^ell$, and resolve the two-fold ambiguity. This led to the first measurement of $s_W^2$.
+From $e^+ e^- -> mu^+ mu^-$ it was possible to complete the phenomenological study of $g_V^ell, g_A^ell$.
+This led to the first measurement of $s_W^2$, due to the relation for electrons and muons ($T^3 = -1/2, Q = -1$):
+$
+    g_A = -frac(1, 4), quad g_V = -frac(1, 4) + s_W^2 quad => quad frac(g_V, g_A) = 1 - 4 s_W^2
+$
 
 With $s_W^2 ≃ 0.23$, together with $v ≃ 246 thin "GeV"$ from $mu$ decay and $e ≃ 0.3$ from atomic physics, since
 $
@@ -191,9 +220,9 @@ $
     m_Z &= frac(m_W, c_W) ≃ 90 thin "GeV".
 $
 
-== Physics at the $Z$ Pole
+// == Physics at the $Z$ Pole
 
-=== The LEP Collider
+=== Experiment at the $Z$ Pole
 
 The Large Electron–Positron collider (LEP) was built to study $e^+ e^-$ collisions near $sqrt(s) tilde 90 thin "GeV"$, in order to study the $Z$ boson properties.
 
@@ -203,7 +232,7 @@ $
 $
 is enhanced by the smallness of $Gamma_Z$, as it is of loop size.
 
-=== Line Shape and Measurements
+// === Line Shape and Measurements
 
 Close to the resonance,
 $
@@ -232,3 +261,4 @@ $
     Gamma_Z &= 2.4952(23) thin "GeV", \
     s_W^2 &= 0.23116(12).
 $
+We can see that this matched the low energy measurements of $s_W^2$ and the prediction of $m_Z$ from low energy measurements of $G_F, e, s_W$.
