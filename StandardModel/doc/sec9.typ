@@ -196,10 +196,11 @@ $
 #remark([
     The notation may be confusing, we take $ell = ell_L + ell_R$ and
     $nu = nu_L$, we don't have a right handed neutrino in the SM.
-
     For the quarks, everything have left handed and right handed
     components, so we can write them as $u = u_L + u_R$ and
     $d = d_L + d_R$.
+
+    However, though we write like this, the W boson only interacts with the left handed components, the right handed fermions are projected out. 
 ])
 and we define the conjugate current
 $
@@ -334,7 +335,7 @@ remember that $Q(i)$ is the electric charge of the Dirac field $psi$,
 which is same for left-handed and right-handed components.
 
 
-=== Interaction Vertices
+-  *Interaction Vertices*
 
 We list out some examples of the interactions.
 $
