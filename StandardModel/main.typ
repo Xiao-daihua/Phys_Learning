@@ -57,6 +57,9 @@
 #pagebreak()
 #include "doc/sec17.typ"
 
+#pagebreak()
+#include "doc/sec18.typ"
+
 
 #pagebreak()
 #bibliography("references.bib")
