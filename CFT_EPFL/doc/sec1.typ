@@ -103,7 +103,7 @@ consider the low energy physics.
 
 Now we want to interpret the new effective theory as a theory with a
 change of the coupling from the original theory (while preserving the
-cut off and the Kinetic term). To do this we need to restore the
+cut off $Lambda$ and the Kinetic term ($1/2 (partial phi)^2$)). To do this we need to restore the
 original cutoff by defining
 $
     x' = rho x,
@@ -170,7 +170,7 @@ with $mu$ the energy scale and $g$ the coupling. We may find out that
 there are some fixed point of the RG flow, which have some interesting
 behaviors.
 
-#YL([Diagram in hand written note!])
+// #YL([Diagram in hand written note!])
 
 == RG in StatMech
 

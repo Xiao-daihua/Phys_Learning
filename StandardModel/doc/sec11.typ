@@ -1099,9 +1099,7 @@ under the chiral symmetry.
 //     Goldstone bosons for chiral symmetry breaking in QCD.
 // ])
 
-We can try to write the most general Lagrangian that preserve the
-unbroken symmetry. It turns out that, at the lowest order in
-derivatives, there is a single operator,
+We can try to write the most general Lagrangian that preserve the full chiral symmetry ($"SU"(3)_L times "SU"(3)_R$). It turns out that, at the lowest order in derivatives, there is a single operator,
 $
   cal(L)_2 = frac(f^2, 4) tr(partial^mu U^dagger partial_mu U).
 $
