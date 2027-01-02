@@ -13,7 +13,7 @@ $
 $
     hbar c approx 197 "MeV" dot "fm".
 $
-To make an introduction we consider QCD. For the proton,
+To make an introduction on S matrix bootstrap we consider QCD. For the proton,
 $
     m_p approx 938 "MeV",
     quad lambda_p=frac(ℏ, m_p c) approx 0.21 "fm",
@@ -36,7 +36,9 @@ order-one scattering probability at impact parameter $b~r_p$. Here $b$
 is the transverse separation of the incoming particles.
 
 
-*Soft hadronic scattering:* the collision energy can be large while
+- *Soft hadronic scattering:* 
+
+the collision energy can be large while
 the transverse momentum transfer remains small, this means that the
 scatter happens at large energy but only small momentum is exchanged,
 which won't destroy the protons.
@@ -49,7 +51,9 @@ $
 // remain intact.
 
 
-*Quantum gravity:* tree-level graviton exchange has the schematic
+- *Quantum gravity:* 
+
+tree-level graviton exchange has the schematic
 high-energy behavior
 $
     T_("tree") (s,t) ∝ G_N frac(s^2, -t),

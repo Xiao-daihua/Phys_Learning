@@ -420,7 +420,7 @@ matrices to diagonalize both Yukawa matrices, but here we only have 3
 U(3) freedom. This is because we have a single matrix for the left
 fields, so the $u_L$ and $d_L$ rotations are identical.
 
-We write the Yukawa matrices as a rotation of the diagonal matrices:
+We write the Yukawa matrices as a rotation of the diagonal real matrices:
 $
     Y_u = U_(L, u) Y_u^D U_(R, u)^dagger,
     quad
@@ -436,7 +436,7 @@ $
     + "h.c."
 $
 
-So we end up with 6 parameters,
+So we end up with 6 real parameters,
 $
     Y_u^D & = op("diag")(y_u, y_c, y_t), \
     Y_d^D & = op("diag")(y_d, y_s, y_b),
@@ -448,6 +448,11 @@ $
 the "Cabibbo–Kobayashi–Maskawa" matrix.
 // (if you are from the Rome area,
 // just the Cabibbo matrix).
+
+#remark([
+    There is a very important subtlety, in fact, we cannot naively do the $"U"(3)_q times "U"(3)_u times "U"(3)_d$ rotation among generations. This is due to some rotation is anomalous and will give out extra terms. But here we negelect this problem. 
+])
+
 
 The presence of the CKM matrix has many important implications. One is
 that there is no "quark family" number symmetry in the SM. The only
